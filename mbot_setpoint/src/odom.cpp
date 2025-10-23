@@ -20,8 +20,8 @@ using std::placeholders::_1;
 #define PI                      3.1415
 
 // MBot Classic Parameters
-#define DIFF_WHEEL_DIAMETER          0.0837 // I think meters?
-#define DIFF_WHEEL_RADIUS            0.04183 // I think meters?
+#define DIFF_WHEEL_DIAMETER          0.0837 // m
+#define DIFF_WHEEL_RADIUS            0.04183 // m
 #define DIFF_BASE_RADIUS             0.07786
 #define MOT_R                        1   // Right motor slot
 #define MOT_L                        0   // Left motor slot
@@ -29,7 +29,7 @@ using std::placeholders::_1;
 // Encoder polarity
 // TODO #1: Adjust these values based on your specific robot configuration
 #define ENCODER_POLARITY_L       1
-#define ENCODER_POLARITY_R       1
+#define ENCODER_POLARITY_R       -1
 
 class OdometryNode : public rclcpp::Node {
 public:
@@ -107,8 +107,9 @@ private:
         // TODO #2
         // Calculate wheel velocities wheel_vel_L and wheel_vel_R in m/s
 
-        *wheel_vel_L = ((encoder_tick_L / dt) * (1/(GEAR_RATIO * ENCODER_RES)) * (PI * DIFF_WHEEL_RADIUS)) * ENCODER_POLARITY_L;
-        *wheel_vel_R = ((encoder_tick_R / dt) * (1/(GEAR_RATIO * ENCODER_RES)) * (PI * DIFF_WHEEL_RADIUS)) * ENCODER_POLARITY_R;
+        float dts = dt / 1000000;
+        *wheel_vel_L = ((encoder_tick_L / dts) * (1/(GEAR_RATIO * ENCODER_RES)) * (PI * DIFF_WHEEL_DIAMETER)) * ENCODER_POLARITY_L;
+        *wheel_vel_R = ((encoder_tick_R / dts) * (1/(GEAR_RATIO * ENCODER_RES)) * (PI * DIFF_WHEEL_DIAMETER)) * ENCODER_POLARITY_R;
 
         INFO("Wheel Velocities (m/s) : (L, R), (%f, %f)", *wheel_vel_L, *wheel_vel_R);
 
