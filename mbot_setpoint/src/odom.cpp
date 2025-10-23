@@ -7,6 +7,10 @@
 #include "geometry_msgs/msg/transform_stamped.hpp"
 #include "geometry_msgs/msg/quaternion.hpp"
 
+#define INFO(...) RCLCPP_INFO(get_logger(), __VA_ARGS__)
+#define WARN(...) RCLCPP_WARN(get_logger(), __VA_ARGS__)
+#define FATAL(...) RCLCPP_FATAL(get_logger(), __VA_ARGS__)
+
 using std::placeholders::_1;
 
 // Hardware Parameters
@@ -24,8 +28,8 @@ using std::placeholders::_1;
 
 // Encoder polarity
 // TODO #1: Adjust these values based on your specific robot configuration
-#define ENCODER_POLARITY_L       -1
-#define ENCODER_POLARITY_R       -1
+#define ENCODER_POLARITY_L       1
+#define ENCODER_POLARITY_R       1
 
 class OdometryNode : public rclcpp::Node {
 public:
@@ -103,9 +107,11 @@ private:
         // TODO #2
         // Calculate wheel velocities wheel_vel_L and wheel_vel_R in m/s
 
-        wheel_left_vel* = ((encoder_tick_L / dt) * (1/(GEAR_RATIO * ENCODER_RES)) * (PI * DIFF_WHEEL_RADIUS));
-        wheel_right_vel* = ((encoder_tick_R / dt) * (1/(GEAR_RATIO * ENCODER_RES)) * (PI * DIFF_WHEEL_RADIUS));
-        
+        *wheel_vel_L = ((encoder_tick_L / dt) * (1/(GEAR_RATIO * ENCODER_RES)) * (PI * DIFF_WHEEL_RADIUS)) * ENCODER_POLARITY_L;
+        *wheel_vel_R = ((encoder_tick_R / dt) * (1/(GEAR_RATIO * ENCODER_RES)) * (PI * DIFF_WHEEL_RADIUS)) * ENCODER_POLARITY_R;
+
+        INFO("Wheel Velocities (m/s) : (L, R), (%f, %f)", *wheel_vel_L, *wheel_vel_R);
+
         return;
     }
 
@@ -114,7 +120,7 @@ private:
         // Calculate robot body velocities vx, vy, wz (vy is always 0 for differential drive)
 
         
-        vy* = 0; // Always zero for diff/drive
+        *vy = 0; // Always zero for diff/drive
         return;
     }
 
