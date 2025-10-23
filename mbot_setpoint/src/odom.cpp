@@ -13,17 +13,19 @@ using std::placeholders::_1;
 #define GEAR_RATIO              78.0
 #define ENCODER_RES             48.0  // Default encoder resolution.
 
+#define PI                      3.1415
+
 // MBot Classic Parameters
-#define DIFF_WHEEL_DIAMETER          0.0837
-#define DIFF_WHEEL_RADIUS            0.04183
+#define DIFF_WHEEL_DIAMETER          0.0837 // I think meters?
+#define DIFF_WHEEL_RADIUS            0.04183 // I think meters?
 #define DIFF_BASE_RADIUS             0.07786
 #define MOT_R                        1   // Right motor slot
 #define MOT_L                        0   // Left motor slot
 
 // Encoder polarity
 // TODO #1: Adjust these values based on your specific robot configuration
-#define ENCODER_POLARITY_L       1
-#define ENCODER_POLARITY_R       1
+#define ENCODER_POLARITY_L       -1
+#define ENCODER_POLARITY_R       -1
 
 class OdometryNode : public rclcpp::Node {
 public:
@@ -100,12 +102,19 @@ private:
     void mbot_calculate_wheel_speed(float dt, int encoder_tick_L, int encoder_tick_R, float* wheel_vel_L, float* wheel_vel_R){
         // TODO #2
         // Calculate wheel velocities wheel_vel_L and wheel_vel_R in m/s
+
+        wheel_left_vel* = ((encoder_tick_L / dt) * (1/(GEAR_RATIO * ENCODER_RES)) * (PI * DIFF_WHEEL_RADIUS));
+        wheel_right_vel* = ((encoder_tick_R / dt) * (1/(GEAR_RATIO * ENCODER_RES)) * (PI * DIFF_WHEEL_RADIUS));
+        
         return;
     }
 
     static void mbot_calculate_diff_body_vel(float wheel_left_vel, float wheel_right_vel, float* vx, float* vy, float* wz) {
         // TODO #3
         // Calculate robot body velocities vx, vy, wz (vy is always 0 for differential drive)
+
+        
+        vy* = 0; // Always zero for diff/drive
         return;
     }
 
