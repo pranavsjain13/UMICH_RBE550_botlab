@@ -120,15 +120,38 @@ private:
         // TODO #3
         // Calculate robot body velocities vx, vy, wz (vy is always 0 for differential drive)
 
-        
+        *vx = (wheel_right_vel + wheel_left_vel) / 2.0;
         *vy = 0; // Always zero for diff/drive
+        *wz = (wheel_right_vel - wheel_left_vel) / (2.0 * DIFF_BASE_RADIUS);
         return;
     }
 
     void mbot_calculate_odometry(float vx, float vy, float wz, float dt, float* x, float* y, float* theta) {
-        // TODO #4
+        // TODO #4a
         // Calculate odometry x, y, theta based on body velocities and time delta
         // Remember to normalize theta between -pi and pi
+        float x0 = *x;
+        float y0 = *y;
+        float theta0 = *theta;
+        float dTheta = wz * dt;
+
+        if (fabs(wz) < 1e-6){
+            *x = x0 + vx * cos(theta0) * dt - vy * sin(theta0) * dt;
+            *y = y0 + vx * sin(theta0) * dt + vy * cos(theta0) * dt;
+        }
+        else{
+            float R = vx / wz;
+            float C_R_x = x0 - R * sin(theta0);
+            float C_R_y = y0 + R * cos(theta0);
+            
+            *x = cos(dTheta) * (x0 - C_R_x) - sin(dTheta) * (y0 - C_R_y) + C_R_x;
+            *y = sin(dTheta) * (x0 - C_R_x) + cos(dTheta) * (y0 - C_R_y) + C_R_y;
+        }
+        
+        *theta = theta0 + dTheta;
+        while (*theta > PI) *theta -= 2.0 * PI;
+        while (*theta < -PI) *theta += 2.0 * PI;
+
         return;
     }
 
