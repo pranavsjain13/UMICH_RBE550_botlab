@@ -17,12 +17,16 @@ using std::placeholders::_1;
 #define GEAR_RATIO              78.0
 #define ENCODER_RES             48.0  // Default encoder resolution.
 
+constexpr float STRAIGHT_THRESH = 1e-6;
+
 #define PI                      3.1415
 
 // MBot Classic Parameters
 #define DIFF_WHEEL_DIAMETER          0.0837 // m
 #define DIFF_WHEEL_RADIUS            0.04183 // m
-#define DIFF_BASE_RADIUS             0.07786
+// #define DIFF_BASE_RADIUS             0.07786
+#define DIFF_BASE_RADIUS             0.086
+
 #define MOT_R                        1   // Right motor slot
 #define MOT_L                        0   // Left motor slot
 
@@ -98,6 +102,7 @@ private:
         );
 
         nav_msgs::msg::Odometry odom_msg;
+
         publish_odometry_data(msg, &odom_msg, vx, vy, wz);
 
         publish_tf_data(msg, &odom_msg);
@@ -111,7 +116,7 @@ private:
         *wheel_vel_L = ((encoder_tick_L / dts) * (1/(GEAR_RATIO * ENCODER_RES)) * (PI * DIFF_WHEEL_DIAMETER)) * ENCODER_POLARITY_L;
         *wheel_vel_R = ((encoder_tick_R / dts) * (1/(GEAR_RATIO * ENCODER_RES)) * (PI * DIFF_WHEEL_DIAMETER)) * ENCODER_POLARITY_R;
 
-        INFO("Wheel Velocities (m/s) : (L, R), (%f, %f)", *wheel_vel_L, *wheel_vel_R);
+        // INFO("Left Vel: %f, Right Vel: %f", *wheel_vel_L, *wheel_vel_R);
 
         return;
     }
@@ -135,7 +140,7 @@ private:
         float theta0 = *theta;
         float dTheta = wz * dt;
 
-        if (fabs(wz) < 1e-6){
+        if (fabs(wz) < STRAIGHT_THRESH){
             *x = x0 + vx * cos(theta0) * dt - vy * sin(theta0) * dt;
             *y = y0 + vx * sin(theta0) * dt + vy * cos(theta0) * dt;
         }

@@ -13,6 +13,10 @@
 #include "mbot_setpoint/msg/pose2_d_array.hpp"
 #include <rclcpp/qos.hpp>
 
+#define INFO(...) RCLCPP_INFO(get_logger(), __VA_ARGS__)
+#define WARN(...) RCLCPP_WARN(get_logger(), __VA_ARGS__)
+#define FATAL(...) RCLCPP_FATAL(get_logger(), __VA_ARGS__)
+
 using std::placeholders::_1;
 using namespace std::chrono_literals;
 
@@ -55,6 +59,7 @@ private:
 
     double current_x_ = 0.0;
     double current_y_ = 0.0;
+    
     double current_theta_ = 0.0;
 
     double goal_x_ = 0.0;
@@ -78,6 +83,7 @@ private:
         double cosy_cosp = 1 - 2 * (msg->pose.pose.orientation.y * msg->pose.pose.orientation.y +
                                     msg->pose.pose.orientation.z * msg->pose.pose.orientation.z);
         current_theta_ = std::atan2(siny_cosp, cosy_cosp);
+                
     }
 
     void goal_callback(const mbot_setpoint::msg::Pose2DArray::SharedPtr msg) {
@@ -96,10 +102,104 @@ private:
             goal_y_ = first.y;
             goal_theta_ = first.theta;
             goal_received_ = true;
-            RCLCPP_INFO(this->get_logger(), "Starting goal: (%.2f, %.2f, %.2f)", goal_x_, goal_y_, goal_theta_);
         }
     }
         
+    void timer_callback() {
+        if (!goal_received_) return;
+
+        static rclcpp::Time t0;
+        if (t0.nanoseconds() == 0) t0 = this->now();
+
+        // Calculate errors
+        double dx = goal_x_ - current_x_;
+        double dy = goal_y_ - current_y_;
+        double dt = 0.050;
+        double distance = std::sqrt(dx * dx + dy * dy);
+        double target_angle = std::atan2(dy, dx);
+        double angle_error = normalize_angle(target_angle - current_theta_);
+
+        // Signed errors for logging (relative to heading)
+        double heading_dx = std::cos(current_theta_);
+        double heading_dy = std::sin(current_theta_);
+        double signed_distance_error = dx * heading_dx + dy * heading_dy;
+        double signed_angle_error = angle_error;
+
+        // PID gains
+        // TODO #4: Tune these gains for better performance
+        double Kp_lin = 0.25;
+        double Kd_lin = 0.1;
+        double Kp_ang = 0.5;
+        double Kd_ang = 0.1; 
+        double dist_thresh = 0.05;
+        double angle_thresh = 0.05;
+
+        geometry_msgs::msg::Twist cmd;
+
+        // INFO("Odometry Pose - (X, Y, w): (%f, %f, %f)", current_x_, current_y_, current_theta_);
+
+        // STATE 1: Rotate towards goal
+        if (distance > dist_thresh && std::fabs(angle_error) > angle_thresh) {
+            // TODO #1: Implement the rotation state
+            cmd.linear.x = 0.0;
+            cmd.angular.z = (Kp_ang * angle_error) +  (Kd_ang * angle_error/dt);
+        }
+        // STATE 2: Translate to goal
+        else if (distance > dist_thresh) {
+            // TODO #2: Implement the translation state
+            cmd.linear.x = Kp_lin * distance + Kd_lin * (distance/dt);
+            cmd.angular.z = (Kp_lin * angle_error) +  (Kd_lin * angle_error/dt);
+        }
+        // STATE 3: Rotate to final orientation
+        else {
+            angle_error = normalize_angle(goal_theta_ - current_theta_);
+            signed_angle_error = angle_error;
+
+            if (std::fabs(angle_error) > angle_thresh) {
+                // TODO #3: Implement the final orientation state
+                cmd.linear.x = 0.0;
+                cmd.angular.z = (Kp_ang * angle_error) +  (Kd_ang * angle_error/dt);
+
+            } else {
+
+                RCLCPP_INFO(this->get_logger(), "Goal reached.");
+
+                // Load next goal
+                if (!goal_queue_.empty()) {
+                    geometry_msgs::msg::Pose2D next = goal_queue_.front();
+                    goal_queue_.erase(goal_queue_.begin());
+                    goal_x_ = next.x;
+                    goal_y_ = next.y;
+                    goal_theta_ = next.theta;
+                    RCLCPP_INFO(this->get_logger(), "Next goal: (%.2f, %.2f, %.2f)", goal_x_, goal_y_, goal_theta_);
+                } else {
+                    goal_received_ = false;
+
+                    // Goal complete
+                    cmd.linear.x = 0.0;
+                    cmd.angular.z = 0.0;
+
+                }
+            }
+        }
+
+        // Safety limits
+        cmd.linear.x = std::clamp(cmd.linear.x, -0.3, 0.3);
+        cmd.angular.z = std::clamp(cmd.angular.z, -1.0, 1.0);
+        cmd_vel_publisher_->publish(cmd);
+
+        // Log
+        rclcpp::Time now = this->now();
+        log_file_ << (now - t0).seconds() << ","
+                  << signed_distance_error << ","
+                  << signed_angle_error << ","
+                  << cmd.linear.x << ","
+                  << cmd.angular.z << "\n";
+
+        static int log_count = 0;
+        if (++log_count % 10 == 0) log_file_.flush();
+    }
+
     // void timer_callback() {
     //     if (!goal_received_) return;
 
@@ -111,45 +211,34 @@ private:
     //     double dy = goal_y_ - current_y_;
     //     double distance = std::sqrt(dx * dx + dy * dy);
     //     double target_angle = std::atan2(dy, dx);
-    //     double angle_error = normalize_angle(target_angle - current_theta_);
+    //     double alpha = normalize_angle(target_angle - current_theta_);
+    //     double beta = normalize_angle(goal_theta_ - current_theta_);
 
     //     // Signed errors for logging (relative to heading)
     //     double heading_dx = std::cos(current_theta_);
     //     double heading_dy = std::sin(current_theta_);
     //     double signed_distance_error = dx * heading_dx + dy * heading_dy;
-    //     double signed_angle_error = angle_error;
 
     //     // PID gains
     //     // TODO #4: Tune these gains for better performance
-    //     double Kp_lin = 1.0, Ki_lin = 0.0, Kd_lin = 0.0;
-    //     double Kp_ang = 1.0, Ki_ang = 0.0, Kd_ang = 0.0;
-    //     double dt = 0.1;
+    //     double Kp_lin = 0.5; 
+    //     double Kp_alpha = 1.5; 
+    //     double Kp_beta = -0.6; 
     //     double dist_thresh = 0.05;
     //     double angle_thresh = 0.1;
 
     //     geometry_msgs::msg::Twist cmd;
 
-    //     // STATE 1: Rotate towards goal
-    //     if (distance > dist_thresh && std::fabs(angle_error) > angle_thresh) {
-    //         // TODO #1: Implement the rotation state
-    //         cmd.linear.x = 0.0;
-    //         cmd.angular.z = Kp_ang * angle_error;
-    //     }
-    //     // STATE 2: Translate to goal
-    //     else if (distance > dist_thresh) {
-    //         // TODO #2: Implement the translation state
+    //     // STATE 1: Go to goal
+    //     if (distance > dist_thresh) {
     //         cmd.linear.x = Kp_lin * distance;
-    //         cmd.angular.z = Kp_ang * angle_error;
+    //         cmd.angular.z = Kp_alpha * alpha + Kp_beta * beta;
     //     }
-    //     // STATE 3: Rotate to final orientation
+    //     // STATE 2: Rotate to final orientation
     //     else {
-    //         angle_error = normalize_angle(goal_theta_ - current_theta_);
-    //         signed_angle_error = angle_error;
-
-    //         if (std::fabs(angle_error) > angle_thresh) {
-    //             // TODO #3: Implement the final orientation state
+    //         if (std::fabs(beta) > angle_thresh) {
     //             cmd.linear.x = 0.0;
-    //             cmd.angular.z = Kp_ang * angle_error;
+    //             cmd.angular.z = Kp_beta * beta;
 
     //         } else {
     //             // Goal complete
@@ -181,92 +270,13 @@ private:
     //     rclcpp::Time now = this->now();
     //     log_file_ << (now - t0).seconds() << ","
     //               << signed_distance_error << ","
-    //               << signed_angle_error << ","
+    //               << beta << ","
     //               << cmd.linear.x << ","
     //               << cmd.angular.z << "\n";
 
     //     static int log_count = 0;
     //     if (++log_count % 10 == 0) log_file_.flush();
     // }
-
-    void timer_callback() {
-        if (!goal_received_) return;
-
-        static rclcpp::Time t0;
-        if (t0.nanoseconds() == 0) t0 = this->now();
-
-        // Calculate errors
-        double dx = goal_x_ - current_x_;
-        double dy = goal_y_ - current_y_;
-        double distance = std::sqrt(dx * dx + dy * dy);
-        double target_angle = std::atan2(dy, dx);
-        double alpha = normalize_angle(target_angle - current_theta_);
-        double beta = normalize_angle(goal_theta_ - current_theta_);
-
-        // Signed errors for logging (relative to heading)
-        double heading_dx = std::cos(current_theta_);
-        double heading_dy = std::sin(current_theta_);
-        double signed_distance_error = dx * heading_dx + dy * heading_dy;
-
-        // PID gains
-        // TODO #4: Tune these gains for better performance
-        double Kp_lin = 0.5, Ki_lin = 0.0, Kd_lin = 0.0;
-        double Kp_alpha = 1.5, Ki_alpha = 0.0, Kd_alpha = 0.0;
-        double Kp_beta = -0.6, Ki_beta = 0.0, Kd_beta = 0.0;
-        double dt = 0.1;
-        double dist_thresh = 0.05;
-        double angle_thresh = 0.1;
-
-        geometry_msgs::msg::Twist cmd;
-
-        // STATE 1: Go to goal
-        if (distance > dist_thresh) {
-            cmd.linear.x = Kp_lin * distance;
-            cmd.angular.z = Kp_alpha * alpha + Kp_beta * beta;
-        }
-        // STATE 2: Rotate to final orientation
-        else {
-            if (std::fabs(beta) > angle_thresh) {
-                cmd.linear.x = 0.0;
-                cmd.angular.z = Kp_beta * beta;
-
-            } else {
-                // Goal complete
-                cmd.linear.x = 0.0;
-                cmd.angular.z = 0.0;
-
-                RCLCPP_INFO(this->get_logger(), "Goal reached.");
-
-                // Load next goal
-                if (!goal_queue_.empty()) {
-                    geometry_msgs::msg::Pose2D next = goal_queue_.front();
-                    goal_queue_.erase(goal_queue_.begin());
-                    goal_x_ = next.x;
-                    goal_y_ = next.y;
-                    goal_theta_ = next.theta;
-                    RCLCPP_INFO(this->get_logger(), "Next goal: (%.2f, %.2f, %.2f)", goal_x_, goal_y_, goal_theta_);
-                } else {
-                    goal_received_ = false;
-                }
-            }
-        }
-
-        // Safety limits
-        cmd.linear.x = std::clamp(cmd.linear.x, -0.3, 0.3);
-        cmd.angular.z = std::clamp(cmd.angular.z, -1.0, 1.0);
-        cmd_vel_publisher_->publish(cmd);
-
-        // Log
-        rclcpp::Time now = this->now();
-        log_file_ << (now - t0).seconds() << ","
-                  << signed_distance_error << ","
-                  << beta << ","
-                  << cmd.linear.x << ","
-                  << cmd.angular.z << "\n";
-
-        static int log_count = 0;
-        if (++log_count % 10 == 0) log_file_.flush();
-    }
         
     double normalize_angle(double angle) {
         while (angle > M_PI) angle -= 2 * M_PI;
