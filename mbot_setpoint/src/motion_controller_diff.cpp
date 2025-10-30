@@ -13,6 +13,9 @@
 #include "mbot_setpoint/msg/pose2_d_array.hpp"
 #include <rclcpp/qos.hpp>
 
+// #define SAMPLE_RATE 100
+// #define TIME_CONST 0.1
+
 #define INFO(...) RCLCPP_INFO(get_logger(), __VA_ARGS__)
 #define WARN(...) RCLCPP_WARN(get_logger(), __VA_ARGS__)
 #define FATAL(...) RCLCPP_FATAL(get_logger(), __VA_ARGS__)
@@ -36,6 +39,16 @@ public:
         log_file_.open("/home/mbot/mbot_labs_ws/src/mbot_setpoint/logs/pid_debug_log.csv");
             log_file_ << "time,distance_error,angle_error,lin_cmd,ang_cmd\n";
             log_file_.flush();
+
+
+        // linLowPass_ = rc_filter_empty();
+        // angLowPass_ = rc_filter_empty();
+
+        // lin_filter_dt_ = 1.0 / SAMPLE_RATE;
+        // ang_filter_dt_ = 1.0 / SAMPLE_RATE;
+
+        // rc_filter_first_order_lowpass(&linLowPass_, lin_filter_dt, TIME_CONST);
+        // rc_filter_first_order_lowpass(&angLowPass_, ang_filter_dt, TIME_CONST);
 
         timer_ = this->create_wall_timer(
             50ms, std::bind(&DiffMotionController::timer_callback, this));
@@ -73,6 +86,7 @@ private:
     double lin_error_last_ = 0.0;
     double ang_error_sum_ = 0.0;
     double ang_error_last_ = 0.0;
+
 
     void odom_callback(const nav_msgs::msg::Odometry::SharedPtr msg) {
         current_x_ = msg->pose.pose.position.x;
@@ -181,6 +195,10 @@ private:
 
                 }
             }
+
+            // cmd.linear.x = rc_filter_march(&linLowPass_, cmd.linear.x);
+            // cmd.angular.z = rc_filter_march(&angLowPass_, cmd.angular.z);
+
         }
 
         // Safety limits
@@ -188,8 +206,8 @@ private:
         // cmd.angular.z = std::clamp(cmd.angular.z, -1.0, 1.0);
         // cmd.linear.x = std::clamp(cmd.linear.x, -0.2, 0.2);
         // cmd.angular.z = std::clamp(cmd.angular.z, -3.14/4, 3.14/4);
-        cmd.linear.x = std::clamp(cmd.linear.x, -0.6, 0.6);
-        cmd.angular.z = std::clamp(cmd.angular.z, -3.14, 3.14);
+        cmd.linear.x = std::clamp(cmd.linear.x, -0.2, 0.2);
+        cmd.angular.z = std::clamp(cmd.angular.z, -3.14/4, 3.14/4);
         cmd_vel_publisher_->publish(cmd);
 
         // Log
