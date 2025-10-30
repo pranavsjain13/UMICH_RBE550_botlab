@@ -131,8 +131,8 @@ private:
         double Kd_lin = 0.1;
         double Kp_ang = 0.5;
         double Kd_ang = 0.1; 
-        double dist_thresh = 0.05;
-        double angle_thresh = 0.05;
+        double dist_thresh = 0.03;
+        double angle_thresh = 0.03;
 
         geometry_msgs::msg::Twist cmd;
 
@@ -184,8 +184,12 @@ private:
         }
 
         // Safety limits
-        cmd.linear.x = std::clamp(cmd.linear.x, -0.3, 0.3);
-        cmd.angular.z = std::clamp(cmd.angular.z, -1.0, 1.0);
+        // cmd.linear.x = std::clamp(cmd.linear.x, -0.3, 0.3);
+        // cmd.angular.z = std::clamp(cmd.angular.z, -1.0, 1.0);
+        // cmd.linear.x = std::clamp(cmd.linear.x, -0.2, 0.2);
+        // cmd.angular.z = std::clamp(cmd.angular.z, -3.14/4, 3.14/4);
+        cmd.linear.x = std::clamp(cmd.linear.x, -0.6, 0.6);
+        cmd.angular.z = std::clamp(cmd.angular.z, -3.14, 3.14);
         cmd_vel_publisher_->publish(cmd);
 
         // Log
