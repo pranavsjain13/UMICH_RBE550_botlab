@@ -25,7 +25,7 @@ constexpr float STRAIGHT_THRESH = 1e-6;
 #define DIFF_WHEEL_DIAMETER          0.0837 // m
 #define DIFF_WHEEL_RADIUS            0.04183 // m
 // #define DIFF_BASE_RADIUS             0.07786
-#define DIFF_BASE_RADIUS             0.0885
+#define DIFF_BASE_RADIUS             0.088
 
 #define MOT_R                        1   // Right motor slot
 #define MOT_L                        0   // Left motor slot

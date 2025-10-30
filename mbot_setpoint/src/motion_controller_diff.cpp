@@ -145,8 +145,8 @@ private:
         double Kd_lin = 0.1;
         double Kp_ang = 0.5;
         double Kd_ang = 0.1; 
-        double dist_thresh = 0.03;
-        double angle_thresh = 0.03;
+        double dist_thresh = 0.04;
+        double angle_thresh = 0.04;
 
         geometry_msgs::msg::Twist cmd;
 
