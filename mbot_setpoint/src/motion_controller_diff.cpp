@@ -87,6 +87,13 @@ private:
     double ang_error_sum_ = 0.0;
     double ang_error_last_ = 0.0;
 
+    // Low-Pass Filtering
+    double lin_filtered_ = 0.0;
+    double  ang_filtered_ = 0.0;
+    double lin_tau_ = 0.2;
+    double ang_tau_ = 0.1;
+    double dt_ = 0.05; 
+
 
     void odom_callback(const nav_msgs::msg::Odometry::SharedPtr msg) {
         current_x_ = msg->pose.pose.position.x;
@@ -118,6 +125,13 @@ private:
             goal_received_ = true;
         }
     }
+
+    double low_pass_filter(double input, double &prev_output, double tau, double dt) {
+        double alpha = dt / (tau + dt);
+        double output = alpha * input + (1.0 - alpha) * prev_output;
+        prev_output = output;
+        return output;
+    }
         
     void timer_callback() {
         if (!goal_received_) return;
@@ -128,7 +142,6 @@ private:
         // Calculate errors
         double dx = goal_x_ - current_x_;
         double dy = goal_y_ - current_y_;
-        double dt = 0.050;
         double distance = std::sqrt(dx * dx + dy * dy);
         double target_angle = std::atan2(dy, dx);
         double angle_error = normalize_angle(target_angle - current_theta_);
@@ -156,13 +169,13 @@ private:
         if (distance > dist_thresh && std::fabs(angle_error) > angle_thresh) {
             // TODO #1: Implement the rotation state
             cmd.linear.x = 0.0;
-            cmd.angular.z = (Kp_ang * angle_error) +  (Kd_ang * angle_error/dt);
+            cmd.angular.z = (Kp_ang * angle_error) +  (Kd_ang * angle_error/dt_);
         }
         // STATE 2: Translate to goal
         else if (distance > dist_thresh) {
             // TODO #2: Implement the translation state
-            cmd.linear.x = Kp_lin * distance + Kd_lin * (distance/dt);
-            cmd.angular.z = (Kp_lin * angle_error) +  (Kd_lin * angle_error/dt);
+            cmd.linear.x = Kp_lin * distance + Kd_lin * (distance/dt_);
+            cmd.angular.z = (Kp_lin * angle_error) +  (Kd_lin * angle_error/dt_);
         }
         // STATE 3: Rotate to final orientation
         else {
@@ -172,7 +185,7 @@ private:
             if (std::fabs(angle_error) > angle_thresh) {
                 // TODO #3: Implement the final orientation state
                 cmd.linear.x = 0.0;
-                cmd.angular.z = (Kp_ang * angle_error) +  (Kd_ang * angle_error/dt);
+                cmd.angular.z = (Kp_ang * angle_error) +  (Kd_ang * angle_error/dt_);
 
             } else {
 
@@ -206,8 +219,12 @@ private:
         // cmd.angular.z = std::clamp(cmd.angular.z, -1.0, 1.0);
         // cmd.linear.x = std::clamp(cmd.linear.x, -0.2, 0.2);
         // cmd.angular.z = std::clamp(cmd.angular.z, -3.14/4, 3.14/4);
-        cmd.linear.x = std::clamp(cmd.linear.x, -0.2, 0.2);
-        cmd.angular.z = std::clamp(cmd.angular.z, -3.14/4, 3.14/4);
+        cmd.linear.x = std::clamp(cmd.linear.x, -0.8, 0.8);
+        cmd.angular.z = std::clamp(cmd.angular.z, -3.14/1, 3.14/1);
+
+        cmd.linear.x = low_pass_filter(cmd.linear.x, lin_filtered_, lin_tau_, dt_);
+        cmd.angular.z = low_pass_filter(cmd.angular.z, ang_filtered_, ang_tau_, dt_);
+
         cmd_vel_publisher_->publish(cmd);
 
         // Log

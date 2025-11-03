@@ -1,0 +1,61 @@
+[0.019s] Invoking command in '/home/mbot/mbot_ros_labs/src/build/mbot_setpoint': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mbot/mbot_ws/install/mbot_vision:/home/mbot/mbot_ws/install/mbot_bringup:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/mbot/mbot_ros_labs/src/build/mbot_setpoint -- -j4 -l4
+[0.076s] -- Found ament_cmake: 2.5.4 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.120s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.256s] -- Found rclcpp: 28.1.10 (/opt/ros/jazzy/share/rclcpp/cmake)
+[0.298s] -- Found rosidl_generator_c: 4.6.5 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.312s] -- Found rosidl_generator_cpp: 4.6.5 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.331s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.354s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.439s] -- Found rmw_implementation_cmake: 7.3.2 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.441s] -- Found rmw_fastrtps_cpp: 8.4.2 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.550s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.638s] -- Found sensor_msgs: 5.3.6 (/opt/ros/jazzy/share/sensor_msgs/cmake)
+[0.712s] -- Found visualization_msgs: 5.3.6 (/opt/ros/jazzy/share/visualization_msgs/cmake)
+[0.749s] -- Found nav_msgs: 5.3.6 (/opt/ros/jazzy/share/nav_msgs/cmake)
+[0.784s] -- Found tf2: 0.36.12 (/opt/ros/jazzy/share/tf2/cmake)
+[0.788s] -- Found tf2_msgs: 0.36.12 (/opt/ros/jazzy/share/tf2_msgs/cmake)
+[0.861s] -- Found tf2_geometry_msgs: 0.36.12 (/opt/ros/jazzy/share/tf2_geometry_msgs/cmake)
+[0.866s] -- Found eigen3_cmake_module: 0.3.0 (/opt/ros/jazzy/share/eigen3_cmake_module/cmake)
+[0.868s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[0.940s] -- Found mbot_interfaces: 0.0.0 (/home/mbot/mbot_ws/install/mbot_interfaces/share/mbot_interfaces/cmake)
+[0.958s] -- Found rosidl_default_generators: 1.6.0 (/opt/ros/jazzy/share/rosidl_default_generators/cmake)
+[0.972s] -- Found rosidl_adapter: 4.6.5 (/opt/ros/jazzy/share/rosidl_adapter/cmake)
+[1.480s] -- Found ament_cmake_ros: 0.12.0 (/opt/ros/jazzy/share/ament_cmake_ros/cmake)
+[1.949s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[2.137s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[2.139s] -- Found python_cmake_module: 0.11.1 (/opt/ros/jazzy/share/python_cmake_module/cmake)
+[2.624s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter Development NumPy Development.Module Development.Embed 
+[2.706s] -- Configuring done (2.6s)
+[2.853s] -- Generating done (0.1s)
+[2.924s] -- Build files have been written to: /home/mbot/mbot_ros_labs/src/build/mbot_setpoint
+[3.018s] [  2%] Built target mbot_setpoint__rosidl_generator_type_description
+[3.020s] [  4%] [32mBuilding CXX object CMakeFiles/odom.dir/src/odom.cpp.o[0m
+[3.043s] [  4%] Built target ament_cmake_python_copy_mbot_setpoint
+[3.074s] [ 11%] Built target mbot_setpoint__cpp
+[3.077s] [ 19%] Built target mbot_setpoint__rosidl_generator_c
+[3.162s] [ 26%] Built target mbot_setpoint__rosidl_typesupport_fastrtps_c
+[3.162s] [ 33%] Built target mbot_setpoint__rosidl_typesupport_cpp
+[3.195s] [ 35%] [34m[1mGenerating C++ type support for eProsima Fast-RTPS[0m
+[3.213s] [ 38%] [34m[1mGenerating C introspection for ROS interfaces[0m
+[3.518s] running egg_info
+[3.560s] writing mbot_setpoint.egg-info/PKG-INFO
+[3.561s] writing dependency_links to mbot_setpoint.egg-info/dependency_links.txt
+[3.562s] writing top-level names to mbot_setpoint.egg-info/top_level.txt
+[3.635s] [01m[K/home/mbot/mbot_ros_labs/src/mbot_setpoint/src/odom.cpp:9:10:[m[K [01;31m[Kfatal error: [m[Ksensor_msgs/msg/imu.hpp: No such file or directory
+[3.635s]     9 | #include [01;31m[K"sensor_msgs/msg/imu.hpp"[m[K
+[3.635s]       |          [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[3.635s] compilation terminated.
+[3.643s] gmake[2]: *** [CMakeFiles/odom.dir/build.make:76: CMakeFiles/odom.dir/src/odom.cpp.o] Error 1
+[3.643s] gmake[1]: *** [CMakeFiles/Makefile2:713: CMakeFiles/odom.dir/all] Error 2
+[3.643s] gmake[1]: *** Waiting for unfinished jobs....
+[3.674s] reading manifest file 'mbot_setpoint.egg-info/SOURCES.txt'
+[3.676s] writing manifest file 'mbot_setpoint.egg-info/SOURCES.txt'
+[3.796s] [ 38%] Built target ament_cmake_python_build_mbot_setpoint_egg
+[3.845s] [ 40%] [32mBuilding C object CMakeFiles/mbot_setpoint__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/mbot_setpoint/msg/detail/pose2_d_array__type_support.c.o[0m
+[3.864s] [ 42%] [32mBuilding CXX object CMakeFiles/mbot_setpoint__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/mbot_setpoint/msg/detail/dds_fastrtps/pose2_d_array__type_support.cpp.o[0m
+[3.929s] [ 45%] [32m[1mLinking C shared library libmbot_setpoint__rosidl_typesupport_introspection_c.so[0m
+[4.000s] [ 45%] Built target mbot_setpoint__rosidl_typesupport_introspection_c
+[4.614s] [ 47%] [32m[1mLinking CXX shared library libmbot_setpoint__rosidl_typesupport_fastrtps_cpp.so[0m
+[4.777s] [ 47%] Built target mbot_setpoint__rosidl_typesupport_fastrtps_cpp
+[4.780s] gmake: *** [Makefile:146: all] Error 2
+[4.783s] Invoked command in '/home/mbot/mbot_ros_labs/src/build/mbot_setpoint' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mbot/mbot_ws/install/mbot_vision:/home/mbot/mbot_ws/install/mbot_bringup:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/mbot/mbot_ros_labs/src/build/mbot_setpoint -- -j4 -l4

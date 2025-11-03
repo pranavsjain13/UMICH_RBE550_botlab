@@ -1,0 +1,8 @@
+setup.py
+mbot_setpoint/__init__.py
+mbot_setpoint.egg-info/PKG-INFO
+mbot_setpoint.egg-info/SOURCES.txt
+mbot_setpoint.egg-info/dependency_links.txt
+mbot_setpoint.egg-info/top_level.txt
+mbot_setpoint/msg/__init__.py
+mbot_setpoint/msg/_pose2_d_array.py

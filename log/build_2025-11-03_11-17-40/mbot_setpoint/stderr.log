@@ -1,0 +1,10 @@
+[01m[K/home/mbot/mbot_ros_labs/src/mbot_setpoint/src/odom.cpp:[m[K In member function ‘[01m[Kvoid OdometryNode::[01;32m[Kencoder_callback[m[K(mbot_interfaces::msg::Encoders)[m[K’:
+[01m[K/home/mbot/mbot_ros_labs/src/mbot_setpoint/src/odom.cpp:107:13:[m[K [01;31m[Kerror: [m[Kexpected ‘[01m[K)[m[K’ before ‘[01m[Kif[m[K’
+  107 |             [01;31m[Kif[m[K(imu_received_){
+      |             [01;31m[K^~[m[K
+[01m[K/home/mbot/mbot_ros_labs/src/mbot_setpoint/src/odom.cpp:100:37:[m[K [01;36m[Knote: [m[Kto match this ‘[01m[K([m[K’
+  100 |         mbot_calculate_diff_body_vel[01;36m[K([m[K
+      |                                     [01;36m[K^[m[K
+gmake[2]: *** [CMakeFiles/odom.dir/build.make:76: CMakeFiles/odom.dir/src/odom.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:713: CMakeFiles/odom.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2

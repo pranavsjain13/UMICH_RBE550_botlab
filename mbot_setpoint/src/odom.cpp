@@ -6,6 +6,7 @@
 #include "tf2_msgs/msg/tf_message.hpp"
 #include "geometry_msgs/msg/transform_stamped.hpp"
 #include "geometry_msgs/msg/quaternion.hpp"
+#include "sensor_msgs/msg/imu.hpp"
 
 #define INFO(...) RCLCPP_INFO(get_logger(), __VA_ARGS__)
 #define WARN(...) RCLCPP_WARN(get_logger(), __VA_ARGS__)
@@ -41,6 +42,9 @@ public:
         rclcpp::QoS qos_profile = rclcpp::SensorDataQoS();
         encoder_subscriber_ = this->create_subscription<mbot_interfaces::msg::Encoders>(
             "/encoders", qos_profile, std::bind(&OdometryNode::encoder_callback, this, _1));
+        
+        imu_subscriber_ = this->create_subscription<sensor_msgs::msg::Imu>(
+            "/imu", qos_profile, std::bind(&OdometryNode::imu_callback, this, _1));
 
         odom_publisher_ = this->create_publisher<nav_msgs::msg::Odometry>("/odom", 10);
         tf_publisher_ = this->create_publisher<tf2_msgs::msg::TFMessage>("/tf", 10);
@@ -53,6 +57,11 @@ private:
     rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr odom_publisher_;
     rclcpp::Publisher<tf2_msgs::msg::TFMessage>::SharedPtr tf_publisher_;
 
+    // Gyrodemetry
+    rclcpp::Subscription<sensor_msgs::msg::Imu>::SharedPtr imu_subscriber_;
+    float gyro_wz_ = 0.0f;
+    bool imu_received_ = false;
+
     // Persistent odometry state
     float odom_x_ = 0.0f;
     float odom_y_ = 0.0f;
@@ -60,6 +69,11 @@ private:
 
     // Timer for tracking callback interval
     rclcpp::Time last_callback_time_ = rclcpp::Time(0);
+
+    void imu_callback(const sensor_msgs::msg::Imu::SharedPtr msg) {
+        gyro_wz_ = msg->angular_velocity.z;
+        imu_received_ = true;
+    }
 
     void encoder_callback(const mbot_interfaces::msg::Encoders msg) {
         // Local variables for this callback
@@ -90,6 +104,20 @@ private:
             &vy,
             &wz
         );
+
+        if (imu_received_) {
+            float error = std::fabs(gyro_wz_ - wz);
+            float alpha;
+            if (error < 0.1f) {
+                alpha = 0.5f;
+            } else if (error < 0.5f) {
+                alpha = 0.75f;
+            } else {
+                alpha = 0.95f;
+            }
+
+            wz = alpha * gyro_wz_ + (1.0f - alpha) * wz;
+        }
 
         mbot_calculate_odometry(
             vx,

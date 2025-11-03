@@ -1,0 +1,30 @@
+[0.022s] Invoking command in '/home/mbot/mbot_ros_labs/src/build/mbot_setpoint': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mbot/mbot_ws/install/mbot_vision:/home/mbot/mbot_ws/install/mbot_bringup:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/mbot/mbot_ros_labs/src/build/mbot_setpoint -- -j4 -l4
+[0.135s] [  4%] [32mBuilding CXX object CMakeFiles/odom.dir/src/odom.cpp.o[0m
+[0.136s] [  4%] Built target mbot_setpoint__rosidl_generator_type_description
+[0.161s] [  4%] Built target ament_cmake_python_copy_mbot_setpoint
+[0.187s] [  7%] Built target mbot_setpoint__cpp
+[0.194s] [ 19%] Built target mbot_setpoint__rosidl_generator_c
+[0.229s] [ 21%] [34m[1mGenerating C type support for eProsima Fast-RTPS[0m
+[0.236s] [ 23%] [34m[1mGenerating C++ type support dispatch for ROS interfaces[0m
+[0.688s] running egg_info
+[0.730s] [01m[K/home/mbot/mbot_ros_labs/src/mbot_setpoint/src/odom.cpp:10:10:[m[K [01;31m[Kfatal error: [m[Ksensor_msgs/msg/imu.hpp: No such file or directory
+[0.730s]    10 | #include [01;31m[K"sensor_msgs/msg/imu.hpp"[m[K
+[0.730s]       |          [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[0.730s] compilation terminated.
+[0.736s] gmake[2]: *** [CMakeFiles/odom.dir/build.make:76: CMakeFiles/odom.dir/src/odom.cpp.o] Error 1
+[0.737s] gmake[1]: *** [CMakeFiles/Makefile2:713: CMakeFiles/odom.dir/all] Error 2
+[0.737s] gmake[1]: *** Waiting for unfinished jobs....
+[0.745s] writing mbot_setpoint.egg-info/PKG-INFO
+[0.746s] writing dependency_links to mbot_setpoint.egg-info/dependency_links.txt
+[0.748s] writing top-level names to mbot_setpoint.egg-info/top_level.txt
+[0.776s] [ 26%] [32mBuilding CXX object CMakeFiles/mbot_setpoint__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/mbot_setpoint/msg/detail/pose2_d_array__type_support_c.cpp.o[0m
+[0.812s] [ 28%] [32mBuilding CXX object CMakeFiles/mbot_setpoint__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/mbot_setpoint/msg/pose2_d_array__type_support.cpp.o[0m
+[0.856s] reading manifest file 'mbot_setpoint.egg-info/SOURCES.txt'
+[0.857s] writing manifest file 'mbot_setpoint.egg-info/SOURCES.txt'
+[0.956s] [ 28%] Built target ament_cmake_python_build_mbot_setpoint_egg
+[1.430s] [ 30%] [32m[1mLinking CXX shared library libmbot_setpoint__rosidl_typesupport_cpp.so[0m
+[1.534s] [ 30%] Built target mbot_setpoint__rosidl_typesupport_cpp
+[1.682s] [ 33%] [32m[1mLinking CXX shared library libmbot_setpoint__rosidl_typesupport_fastrtps_c.so[0m
+[1.788s] [ 33%] Built target mbot_setpoint__rosidl_typesupport_fastrtps_c
+[1.791s] gmake: *** [Makefile:146: all] Error 2
+[1.795s] Invoked command in '/home/mbot/mbot_ros_labs/src/build/mbot_setpoint' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mbot/mbot_ws/install/mbot_vision:/home/mbot/mbot_ws/install/mbot_bringup:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/mbot/mbot_ros_labs/src/build/mbot_setpoint -- -j4 -l4

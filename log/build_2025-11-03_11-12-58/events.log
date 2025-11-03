@@ -1,0 +1,115 @@
+[0.000000] (-) TimerEvent: {}
+[0.000395] (mbot_setpoint) JobQueued: {'identifier': 'mbot_setpoint', 'dependencies': OrderedDict()}
+[0.000739] (mbot_setpoint) JobStarted: {'identifier': 'mbot_setpoint'}
+[0.014007] (mbot_setpoint) JobProgress: {'identifier': 'mbot_setpoint', 'progress': 'cmake'}
+[0.014964] (mbot_setpoint) JobProgress: {'identifier': 'mbot_setpoint', 'progress': 'build'}
+[0.015848] (mbot_setpoint) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/mbot/mbot_ros_labs/src/build/mbot_setpoint', '--', '-j4', '-l4'], 'cwd': '/home/mbot/mbot_ros_labs/src/build/mbot_setpoint', 'env': OrderedDict({'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 'mbot', 'SSH_CLIENT': '35.3.43.178 54165 22', 'GZ_CONFIG_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/share/gz:/opt/ros/jazzy/opt/sdformat_vendor/share/gz:/opt/ros/jazzy/opt/gz_gui_vendor/share/gz:/opt/ros/jazzy/opt/gz_transport_vendor/share/gz:/opt/ros/jazzy/opt/gz_rendering_vendor/share/gz:/opt/ros/jazzy/opt/gz_plugin_vendor/share/gz:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/share/gz:/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz:/opt/ros/jazzy/opt/gz_common_vendor/share/gz', 'XDG_SESSION_TYPE': 'tty', 'GIT_ASKPASS': '/home/mbot/.vscode-server/cli/servers/Stable-7d842fb85a0275a4a8e4d7e040d2625abbf7f084/server/extensions/git/dist/askpass.sh', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/home/mbot/mbot_ros_labs/install/mbot_setpoint/lib:/home/mbot/mbot_ws/install/mbot_interfaces/lib:/home/mbot/mbot_ws/install/camera_ros/lib:/home/mbot/microros_ws/install/micro_ros_agent/lib:/home/mbot/microros_ws/install/micro_ros_msgs/lib:/opt/ros/jazzy/opt/gz_sim_vendor/lib:/opt/ros/jazzy/opt/gz_sensors_vendor/lib:/opt/ros/jazzy/opt/gz_physics_vendor/lib:/opt/ros/jazzy/opt/sdformat_vendor/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/aarch64-linux-gnu:/opt/ros/jazzy/opt/gz_gui_vendor/lib:/opt/ros/jazzy/opt/gz_transport_vendor/lib:/opt/ros/jazzy/opt/gz_rendering_vendor/lib:/opt/ros/jazzy/opt/gz_plugin_vendor/lib:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/lib:/opt/ros/jazzy/opt/gz_msgs_vendor/lib:/opt/ros/jazzy/opt/gz_common_vendor/lib:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_tools_vendor/lib:/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib:/opt/ros/jazzy/opt/gz_dartsim_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'BROWSER': '/home/mbot/.vscode-server/cli/servers/Stable-7d842fb85a0275a4a8e4d7e040d2625abbf7f084/server/bin/helpers/browser.sh', 'HOME': '/home/mbot', 'OLDPWD': '/home/mbot/mbot_ros_labs', 'TERM_PROGRAM_VERSION': '1.105.1', 'VSCODE_IPC_HOOK_CLI': '/run/user/1002/vscode-ipc-4228a323-c597-4394-8be6-b71ce0549e2a.sock', 'ROS_PYTHON_VERSION': '3', 'VSCODE_GIT_ASKPASS_MAIN': '/home/mbot/.vscode-server/cli/servers/Stable-7d842fb85a0275a4a8e4d7e040d2625abbf7f084/server/extensions/git/dist/askpass-main.js', 'VSCODE_GIT_ASKPASS_NODE': '/home/mbot/.vscode-server/cli/servers/Stable-7d842fb85a0275a4a8e4d7e040d2625abbf7f084/server/node', 'SSL_CERT_FILE': '/usr/lib/ssl/cert.pem', 'VSCODE_PYTHON_AUTOACTIVATE_GUARD': '1', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1002/bus', 'COLORTERM': 'truecolor', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'PICO_TOOLCHAIN_PATH': '/usr/bin/', 'COLCON_PREFIX_PATH': '/home/mbot/mbot_ros_labs/install:/home/mbot/mbot_ws/install:/home/mbot/microros_ws/install', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'mbot', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'XDG_SESSION_CLASS': 'user', 'TERM': 'xterm-256color', 'XDG_SESSION_ID': '2', 'PATH': '/home/mbot/.vscode-server/cli/servers/Stable-7d842fb85a0275a4a8e4d7e040d2625abbf7f084/server/bin/remote-cli:/opt/ros/jazzy/opt/gz_msgs_vendor/bin:/opt/ros/jazzy/opt/gz_tools_vendor/bin:/opt/ros/jazzy/opt/gz_ogre_next_vendor/bin:/opt/ros/jazzy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin', 'XDG_RUNTIME_DIR': '/run/user/1002', 'SSL_CERT_DIR': '/usr/lib/ssl/certs', 'LANG': 'en_US.UTF-8', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:', 'VSCODE_GIT_IPC_HANDLE': '/run/user/1002/vscode-git-099b22a5d1.sock', 'TERM_PROGRAM': 'vscode', 'AMENT_PREFIX_PATH': '/home/mbot/mbot_ros_labs/install/mbot_setpoint:/home/mbot/mbot_ws/install/sllidar_ros2:/home/mbot/mbot_ws/install/mbot_vision:/home/mbot/mbot_ws/install/mbot_bringup:/home/mbot/mbot_ws/install/mbot_navigation:/home/mbot/mbot_ws/install/mbot_interfaces:/home/mbot/mbot_ws/install/mbot_description:/home/mbot/mbot_ws/install/camera_ros:/home/mbot/microros_ws/install/micro_ros_setup:/home/mbot/microros_ws/install/micro_ros_agent:/home/mbot/microros_ws/install/micro_ros_msgs:/opt/ros/jazzy', 'SHELL': '/bin/bash', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'LOCALHOST', 'VSCODE_GIT_ASKPASS_EXTRA_ARGS': '', 'PWD': '/home/mbot/mbot_ros_labs/src/build/mbot_setpoint', 'LC_ALL': 'en_US.UTF-8', 'PICO_SDK_PATH': '/home/mbot/pico-sdk', 'SSH_CONNECTION': '35.3.43.178 54165 67.194.42.242 22', 'XDG_DATA_DIRS': '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop', 'PYTHONPATH': '/home/mbot/mbot_ros_labs/install/mbot_setpoint/lib/python3.12/site-packages:/home/mbot/mbot_ws/build/mbot_vision:/home/mbot/mbot_ws/install/mbot_vision/lib/python3.12/site-packages:/home/mbot/mbot_ws/build/mbot_bringup:/home/mbot/mbot_ws/install/mbot_bringup/lib/python3.12/site-packages:/home/mbot/mbot_ws/install/mbot_interfaces/lib/python3.12/site-packages:/home/mbot/microros_ws/install/micro_ros_msgs/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages', 'COLCON': '1', 'CMAKE_PREFIX_PATH': '/home/mbot/mbot_ros_labs/install/mbot_setpoint:/home/mbot/mbot_ws/install/sllidar_ros2:/home/mbot/mbot_ws/install/mbot_navigation:/home/mbot/mbot_ws/install/mbot_interfaces:/home/mbot/mbot_ws/install/mbot_description:/home/mbot/mbot_ws/install/camera_ros:/home/mbot/microros_ws/install/micro_ros_setup:/home/mbot/microros_ws/install/micro_ros_agent:/home/mbot/microros_ws/install/micro_ros_msgs:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/mbot/mbot_ws/install/mbot_vision:/home/mbot/mbot_ws/install/mbot_bringup:/opt/ros/jazzy'}), 'shell': False}
+[0.076587] (mbot_setpoint) StdoutLine: {'line': b'-- Found ament_cmake: 2.5.4 (/opt/ros/jazzy/share/ament_cmake/cmake)\n'}
+[0.099524] (-) TimerEvent: {}
+[0.120247] (mbot_setpoint) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter \n'}
+[0.199625] (-) TimerEvent: {}
+[0.256461] (mbot_setpoint) StdoutLine: {'line': b'-- Found rclcpp: 28.1.10 (/opt/ros/jazzy/share/rclcpp/cmake)\n'}
+[0.298645] (mbot_setpoint) StdoutLine: {'line': b'-- Found rosidl_generator_c: 4.6.5 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)\n'}
+[0.299698] (-) TimerEvent: {}
+[0.312772] (mbot_setpoint) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 4.6.5 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)\n'}
+[0.331276] (mbot_setpoint) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.354714] (mbot_setpoint) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.399821] (-) TimerEvent: {}
+[0.439684] (mbot_setpoint) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 7.3.2 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)\n'}
+[0.441990] (mbot_setpoint) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 8.4.2 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)\n'}
+[0.499932] (-) TimerEvent: {}
+[0.550348] (mbot_setpoint) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[0.600069] (-) TimerEvent: {}
+[0.638314] (mbot_setpoint) StdoutLine: {'line': b'-- Found sensor_msgs: 5.3.6 (/opt/ros/jazzy/share/sensor_msgs/cmake)\n'}
+[0.700187] (-) TimerEvent: {}
+[0.712262] (mbot_setpoint) StdoutLine: {'line': b'-- Found visualization_msgs: 5.3.6 (/opt/ros/jazzy/share/visualization_msgs/cmake)\n'}
+[0.749911] (mbot_setpoint) StdoutLine: {'line': b'-- Found nav_msgs: 5.3.6 (/opt/ros/jazzy/share/nav_msgs/cmake)\n'}
+[0.784334] (mbot_setpoint) StdoutLine: {'line': b'-- Found tf2: 0.36.12 (/opt/ros/jazzy/share/tf2/cmake)\n'}
+[0.789205] (mbot_setpoint) StdoutLine: {'line': b'-- Found tf2_msgs: 0.36.12 (/opt/ros/jazzy/share/tf2_msgs/cmake)\n'}
+[0.800268] (-) TimerEvent: {}
+[0.861640] (mbot_setpoint) StdoutLine: {'line': b'-- Found tf2_geometry_msgs: 0.36.12 (/opt/ros/jazzy/share/tf2_geometry_msgs/cmake)\n'}
+[0.866477] (mbot_setpoint) StdoutLine: {'line': b'-- Found eigen3_cmake_module: 0.3.0 (/opt/ros/jazzy/share/eigen3_cmake_module/cmake)\n'}
+[0.868500] (mbot_setpoint) StdoutLine: {'line': b'-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target\n'}
+[0.900380] (-) TimerEvent: {}
+[0.940790] (mbot_setpoint) StdoutLine: {'line': b'-- Found mbot_interfaces: 0.0.0 (/home/mbot/mbot_ws/install/mbot_interfaces/share/mbot_interfaces/cmake)\n'}
+[0.958405] (mbot_setpoint) StdoutLine: {'line': b'-- Found rosidl_default_generators: 1.6.0 (/opt/ros/jazzy/share/rosidl_default_generators/cmake)\n'}
+[0.972465] (mbot_setpoint) StdoutLine: {'line': b'-- Found rosidl_adapter: 4.6.5 (/opt/ros/jazzy/share/rosidl_adapter/cmake)\n'}
+[1.000481] (-) TimerEvent: {}
+[1.100820] (-) TimerEvent: {}
+[1.201144] (-) TimerEvent: {}
+[1.301534] (-) TimerEvent: {}
+[1.401995] (-) TimerEvent: {}
+[1.480725] (mbot_setpoint) StdoutLine: {'line': b'-- Found ament_cmake_ros: 0.12.0 (/opt/ros/jazzy/share/ament_cmake_ros/cmake)\n'}
+[1.502096] (-) TimerEvent: {}
+[1.602418] (-) TimerEvent: {}
+[1.702732] (-) TimerEvent: {}
+[1.803061] (-) TimerEvent: {}
+[1.903383] (-) TimerEvent: {}
+[1.950152] (mbot_setpoint) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[2.003496] (-) TimerEvent: {}
+[2.103840] (-) TimerEvent: {}
+[2.137910] (mbot_setpoint) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[2.139950] (mbot_setpoint) StdoutLine: {'line': b'-- Found python_cmake_module: 0.11.1 (/opt/ros/jazzy/share/python_cmake_module/cmake)\n'}
+[2.203962] (-) TimerEvent: {}
+[2.304389] (-) TimerEvent: {}
+[2.404824] (-) TimerEvent: {}
+[2.505229] (-) TimerEvent: {}
+[2.605647] (-) TimerEvent: {}
+[2.624568] (mbot_setpoint) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter Development NumPy Development.Module Development.Embed \n'}
+[2.705726] (-) TimerEvent: {}
+[2.706602] (mbot_setpoint) StdoutLine: {'line': b'-- Configuring done (2.6s)\n'}
+[2.805847] (-) TimerEvent: {}
+[2.853651] (mbot_setpoint) StdoutLine: {'line': b'-- Generating done (0.1s)\n'}
+[2.905969] (-) TimerEvent: {}
+[2.924946] (mbot_setpoint) StdoutLine: {'line': b'-- Build files have been written to: /home/mbot/mbot_ros_labs/src/build/mbot_setpoint\n'}
+[3.006087] (-) TimerEvent: {}
+[3.018827] (mbot_setpoint) StdoutLine: {'line': b'[  2%] Built target mbot_setpoint__rosidl_generator_type_description\n'}
+[3.019997] (mbot_setpoint) StdoutLine: {'line': b'[  4%] \x1b[32mBuilding CXX object CMakeFiles/odom.dir/src/odom.cpp.o\x1b[0m\n'}
+[3.043533] (mbot_setpoint) StdoutLine: {'line': b'[  4%] Built target ament_cmake_python_copy_mbot_setpoint\n'}
+[3.074783] (mbot_setpoint) StdoutLine: {'line': b'[ 11%] Built target mbot_setpoint__cpp\n'}
+[3.077384] (mbot_setpoint) StdoutLine: {'line': b'[ 19%] Built target mbot_setpoint__rosidl_generator_c\n'}
+[3.106753] (-) TimerEvent: {}
+[3.162883] (mbot_setpoint) StdoutLine: {'line': b'[ 26%] Built target mbot_setpoint__rosidl_typesupport_fastrtps_c\n'}
+[3.163229] (mbot_setpoint) StdoutLine: {'line': b'[ 33%] Built target mbot_setpoint__rosidl_typesupport_cpp\n'}
+[3.195760] (mbot_setpoint) StdoutLine: {'line': b'[ 35%] \x1b[34m\x1b[1mGenerating C++ type support for eProsima Fast-RTPS\x1b[0m\n'}
+[3.206882] (-) TimerEvent: {}
+[3.213751] (mbot_setpoint) StdoutLine: {'line': b'[ 38%] \x1b[34m\x1b[1mGenerating C introspection for ROS interfaces\x1b[0m\n'}
+[3.307004] (-) TimerEvent: {}
+[3.411935] (-) TimerEvent: {}
+[3.512300] (-) TimerEvent: {}
+[3.518788] (mbot_setpoint) StdoutLine: {'line': b'running egg_info\n'}
+[3.561030] (mbot_setpoint) StdoutLine: {'line': b'writing mbot_setpoint.egg-info/PKG-INFO\n'}
+[3.561885] (mbot_setpoint) StdoutLine: {'line': b'writing dependency_links to mbot_setpoint.egg-info/dependency_links.txt\n'}
+[3.562973] (mbot_setpoint) StdoutLine: {'line': b'writing top-level names to mbot_setpoint.egg-info/top_level.txt\n'}
+[3.614763] (-) TimerEvent: {}
+[3.635542] (mbot_setpoint) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mbot/mbot_ros_labs/src/mbot_setpoint/src/odom.cpp:9:10:\x1b[m\x1b[K \x1b[01;31m\x1b[Kfatal error: \x1b[m\x1b[Ksensor_msgs/msg/imu.hpp: No such file or directory\n'}
+[3.635863] (mbot_setpoint) StderrLine: {'line': b'    9 | #include \x1b[01;31m\x1b[K"sensor_msgs/msg/imu.hpp"\x1b[m\x1b[K\n'}
+[3.635973] (mbot_setpoint) StderrLine: {'line': b'      |          \x1b[01;31m\x1b[K^~~~~~~~~~~~~~~~~~~~~~~~~\x1b[m\x1b[K\n'}
+[3.636075] (mbot_setpoint) StderrLine: {'line': b'compilation terminated.\n'}
+[3.643714] (mbot_setpoint) StderrLine: {'line': b'gmake[2]: *** [CMakeFiles/odom.dir/build.make:76: CMakeFiles/odom.dir/src/odom.cpp.o] Error 1\n'}
+[3.643956] (mbot_setpoint) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:713: CMakeFiles/odom.dir/all] Error 2\n'}
+[3.644048] (mbot_setpoint) StderrLine: {'line': b'gmake[1]: *** Waiting for unfinished jobs....\n'}
+[3.674897] (mbot_setpoint) StdoutLine: {'line': b"reading manifest file 'mbot_setpoint.egg-info/SOURCES.txt'\n"}
+[3.676716] (mbot_setpoint) StdoutLine: {'line': b"writing manifest file 'mbot_setpoint.egg-info/SOURCES.txt'\n"}
+[3.715471] (-) TimerEvent: {}
+[3.796296] (mbot_setpoint) StdoutLine: {'line': b'[ 38%] Built target ament_cmake_python_build_mbot_setpoint_egg\n'}
+[3.815618] (-) TimerEvent: {}
+[3.845901] (mbot_setpoint) StdoutLine: {'line': b'[ 40%] \x1b[32mBuilding C object CMakeFiles/mbot_setpoint__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/mbot_setpoint/msg/detail/pose2_d_array__type_support.c.o\x1b[0m\n'}
+[3.865015] (mbot_setpoint) StdoutLine: {'line': b'[ 42%] \x1b[32mBuilding CXX object CMakeFiles/mbot_setpoint__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/mbot_setpoint/msg/detail/dds_fastrtps/pose2_d_array__type_support.cpp.o\x1b[0m\n'}
+[3.915788] (-) TimerEvent: {}
+[3.929775] (mbot_setpoint) StdoutLine: {'line': b'[ 45%] \x1b[32m\x1b[1mLinking C shared library libmbot_setpoint__rosidl_typesupport_introspection_c.so\x1b[0m\n'}
+[4.001010] (mbot_setpoint) StdoutLine: {'line': b'[ 45%] Built target mbot_setpoint__rosidl_typesupport_introspection_c\n'}
+[4.015907] (-) TimerEvent: {}
+[4.116295] (-) TimerEvent: {}
+[4.216717] (-) TimerEvent: {}
+[4.317085] (-) TimerEvent: {}
+[4.417473] (-) TimerEvent: {}
+[4.517872] (-) TimerEvent: {}
+[4.614305] (mbot_setpoint) StdoutLine: {'line': b'[ 47%] \x1b[32m\x1b[1mLinking CXX shared library libmbot_setpoint__rosidl_typesupport_fastrtps_cpp.so\x1b[0m\n'}
+[4.617971] (-) TimerEvent: {}
+[4.718317] (-) TimerEvent: {}
+[4.777788] (mbot_setpoint) StdoutLine: {'line': b'[ 47%] Built target mbot_setpoint__rosidl_typesupport_fastrtps_cpp\n'}
+[4.780338] (mbot_setpoint) StderrLine: {'line': b'gmake: *** [Makefile:146: all] Error 2\n'}
+[4.783916] (mbot_setpoint) CommandEnded: {'returncode': 2}
+[4.801320] (mbot_setpoint) JobEnded: {'identifier': 'mbot_setpoint', 'rc': 2}
+[4.812307] (-) EventReactorShutdown: {}

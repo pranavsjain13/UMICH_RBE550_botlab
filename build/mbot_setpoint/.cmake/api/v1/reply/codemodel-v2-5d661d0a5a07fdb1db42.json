@@ -1,0 +1,278 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-1a50282d79d0a3fae20a.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22
+					]
+				},
+				{
+					"build" : "mbot_setpoint__py",
+					"jsonFile" : "directory-mbot_setpoint__py-5de93d2291c8235d1776.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "/home/mbot/mbot_ros_labs/src/build/mbot_setpoint/mbot_setpoint__py",
+					"targetIndexes" : 
+					[
+						5
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0,
+						1
+					],
+					"name" : "mbot_setpoint",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_build_mbot_setpoint_egg::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_build_mbot_setpoint_egg-e89dbce03ac72cfb77b7.json",
+					"name" : "ament_cmake_python_build_mbot_setpoint_egg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_copy_mbot_setpoint::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_copy_mbot_setpoint-eb2a4850e5960edf03ab.json",
+					"name" : "ament_cmake_python_copy_mbot_setpoint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "maze_publisher::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-maze_publisher-5e7410a3f60db5b9c8b4.json",
+					"name" : "maze_publisher",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint-835cd4bf45db3e69138a.json",
+					"name" : "mbot_setpoint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint__cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint__cpp-0b0690f7a932ad46d3a6.json",
+					"name" : "mbot_setpoint__cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "mbot_setpoint__py::@9415ee43d005c8826bef",
+					"jsonFile" : "target-mbot_setpoint__py-d62868b818de2a80b254.json",
+					"name" : "mbot_setpoint__py",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint__rosidl_generator_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint__rosidl_generator_c-d8f3baa6e4e04cc58b51.json",
+					"name" : "mbot_setpoint__rosidl_generator_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint__rosidl_generator_py::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint__rosidl_generator_py-57d79657e988b683b795.json",
+					"name" : "mbot_setpoint__rosidl_generator_py",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint__rosidl_generator_type_description::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint__rosidl_generator_type_description-e93a78c50c9fffd7b73d.json",
+					"name" : "mbot_setpoint__rosidl_generator_type_description",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint__rosidl_typesupport_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint__rosidl_typesupport_c-8607f23ce4b8d611647c.json",
+					"name" : "mbot_setpoint__rosidl_typesupport_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint__rosidl_typesupport_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint__rosidl_typesupport_cpp-73e80d12b9c7acc25d71.json",
+					"name" : "mbot_setpoint__rosidl_typesupport_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint__rosidl_typesupport_fastrtps_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint__rosidl_typesupport_fastrtps_c-cefab0d7ecd8efbdc1c3.json",
+					"name" : "mbot_setpoint__rosidl_typesupport_fastrtps_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint__rosidl_typesupport_fastrtps_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint__rosidl_typesupport_fastrtps_cpp-9a294c2259798ed8dbfe.json",
+					"name" : "mbot_setpoint__rosidl_typesupport_fastrtps_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint__rosidl_typesupport_introspection_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint__rosidl_typesupport_introspection_c-47b9f33be624dfd3f149.json",
+					"name" : "mbot_setpoint__rosidl_typesupport_introspection_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint__rosidl_typesupport_introspection_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint__rosidl_typesupport_introspection_cpp-1b7ef96086e6b032efed.json",
+					"name" : "mbot_setpoint__rosidl_typesupport_introspection_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint_s__rosidl_typesupport_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint_s__rosidl_typesupport_c-02f9f99b01e4f6205957.json",
+					"name" : "mbot_setpoint_s__rosidl_typesupport_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint_s__rosidl_typesupport_fastrtps_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint_s__rosidl_typesupport_fastrtps_c-8b5052e66f4ac2f3a3bb.json",
+					"name" : "mbot_setpoint_s__rosidl_typesupport_fastrtps_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint_s__rosidl_typesupport_introspection_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint_s__rosidl_typesupport_introspection_c-89b0952d96d141887418.json",
+					"name" : "mbot_setpoint_s__rosidl_typesupport_introspection_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mbot_setpoint_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mbot_setpoint_uninstall-10df0e77c0c37de00202.json",
+					"name" : "mbot_setpoint_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "motion_controller_diff::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-motion_controller_diff-6b1ab175970538caee84.json",
+					"name" : "motion_controller_diff",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "odom::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-odom-89a5711cceb2aefc5457.json",
+					"name" : "odom",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "square_publisher::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-square_publisher-f2a50879983ff4c85744.json",
+					"name" : "square_publisher",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-7613fe4d28c74bd9bcbe.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/mbot/mbot_ros_labs/src/build/mbot_setpoint",
+		"source" : "/home/mbot/mbot_ros_labs/src/mbot_setpoint"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}
