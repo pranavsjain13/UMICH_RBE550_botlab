@@ -19,6 +19,7 @@ void OccupancyGrid::markCellOccupied(int x, int y)
         if (std::isnan(data_[idx])) data_[idx] = 0.0f;
         // TODO #2: Update log-odds for occupied cell
         // Hints: Utilize LogOdds variables from header file
+        data_[idx] = std::clamp(data_[idx] + kHitLogOdds, kMinLogOdds, kMaxLogOdds);
     }
 }
 
@@ -30,6 +31,7 @@ void OccupancyGrid::markCellFree(int x, int y)
         if (std::isnan(data_[idx])) data_[idx] = 0.0f;
         // TODO #3: Update log-odds for free cell
         // Hints: Utilize LogOdds variables from header file
+        data_[idx] = std::clamp(data_[idx] + kMissLogOdds, kMinLogOdds, kMaxLogOdds);
     }
 }
 
