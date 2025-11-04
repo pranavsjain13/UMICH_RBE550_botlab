@@ -1,4 +1,0 @@
-source;share/mbot_setpoint/environment/ament_prefix_path.sh
-source;share/mbot_setpoint/environment/library_path.sh
-source;share/mbot_setpoint/environment/path.sh
-source;share/mbot_setpoint/environment/pythonpath.sh

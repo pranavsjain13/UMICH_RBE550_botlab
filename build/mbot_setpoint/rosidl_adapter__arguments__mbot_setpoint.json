@@ -1,6 +1,0 @@
-{
-  "package_name": "mbot_setpoint",
-  "non_idl_tuples": [
-    "/home/mbot/mbot_ros_labs/src/mbot_setpoint:msg/Pose2DArray.msg"
-  ]
-}

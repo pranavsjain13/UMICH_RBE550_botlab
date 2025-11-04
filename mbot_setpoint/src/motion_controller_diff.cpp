@@ -90,8 +90,10 @@ private:
     // Low-Pass Filtering
     double lin_filtered_ = 0.0;
     double  ang_filtered_ = 0.0;
-    double lin_tau_ = 0.2;
-    double ang_tau_ = 0.1;
+    // double lin_tau_ = 0.2;
+    // double ang_tau_ = 0.1;
+    double lin_tau_ = 0.15;
+    double ang_tau_ = 0.15;
     double dt_ = 0.05; 
 
 
@@ -159,7 +161,7 @@ private:
         double Kp_ang = 0.5;
         double Kd_ang = 0.1; 
         double dist_thresh = 0.04;
-        double angle_thresh = 0.04;
+        double angle_thresh = 0.05;
 
         geometry_msgs::msg::Twist cmd;
 
@@ -219,7 +221,7 @@ private:
         // cmd.angular.z = std::clamp(cmd.angular.z, -1.0, 1.0);
         // cmd.linear.x = std::clamp(cmd.linear.x, -0.2, 0.2);
         // cmd.angular.z = std::clamp(cmd.angular.z, -3.14/4, 3.14/4);
-        cmd.linear.x = std::clamp(cmd.linear.x, -0.8, 0.8);
+        cmd.linear.x = std::clamp(cmd.linear.x, -0.6, 0.6);
         cmd.angular.z = std::clamp(cmd.angular.z, -3.14/1, 3.14/1);
 
         cmd.linear.x = low_pass_filter(cmd.linear.x, lin_filtered_, lin_tau_, dt_);
