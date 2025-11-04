@@ -85,6 +85,19 @@ std::vector<std::pair<int, int>> bresenhamRayTrace(
     int y1 = grid.worldToGridY(end_y);
 
     // TODO #1: Implement Bresenham's algorithm
+    int dx = abs(x1 - x0);
+    int dy = abs(y1 - y0);
+    int sx = x1 - x0;
+    int sy = y1 - y0;
+    int err = dx - dy;
+    int x = x0;
+    int y = y0;
+    cells.clear();
+    cells.emplace_back(x, y);
+    while(x != x1 || y != y1){
+        int e2 = 2 * err;
+        // Incomplete
+    }
 
     return cells;
 }
