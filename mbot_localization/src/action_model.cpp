@@ -66,21 +66,20 @@ geometry_msgs::msg::Pose ActionModel::propagateParticle(const geometry_msgs::msg
     std::normal_distribution<double> rot2Gauss(0.0, rot2_std_);
     std::normal_distribution<double> transGauss(0.0, trans_std_);
 
-    double sampled_rot1  = rot1Gauss(random_gen);
-    double sampled_trans = transGauss(random_gen);
-    double sampled_rot2  = rot2Gauss(random_gen);
+    double rot1_e  = rot1Gauss(random_gen);
+    double trans_e = transGauss(random_gen);
+    double rot2_e  = rot2Gauss(random_gen);
+
+    double particle_yaw = yawFromQuaternion(pose.orientation);
 
     // TODO #4: Update particle position and orientation based on sampled motion
     // Replace 0s with the correct expressions
-
-    // Equation for this on the slides (in matrix form)
-    // I think I need to get back to the original message by inverting the RTR from the current
-    // odometry and then base it on that? 
-
     geometry_msgs::msg::Pose new_pose;
-    new_pose.position.x = 0;
-    new_pose.position.y = 0;
-    setOrientationFromYaw(new_pose, wrapToPi(0));
+    new_pose.position.x = pose.position.x + (trans_ + trans_e) * cos(particle_yaw + rot1_ + rot1_e);
+    new_pose.position.y = pose.position.y + (trans_ + trans_e) * sin(particle_yaw + rot1_ + rot1_e);
+
+    // theta_t = theta_t-1 + (alpha + (dtheta - alpha) + e1 + e2)
+    setOrientationFromYaw(new_pose, wrapToPi(particle_yaw + (rot1_ + rot2_) + rot1_e + rot2_e));
 
     return new_pose;
 }
