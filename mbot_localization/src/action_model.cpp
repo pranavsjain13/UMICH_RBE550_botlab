@@ -28,11 +28,11 @@ bool ActionModel::processOdometry(const nav_msgs::msg::Odometry& odom)
 
     // TODO #1: Compute the rotation-translation-rotation motion components
     // Replace 0s with the correct expressions
-    double delta_trans = 0;
-    double delta_theta = 0;
-    rot1_ = 0;
-    trans_ = 0;
-    rot2_ = 0;
+    double delta_trans = sqrt(dx*dx + dy*dy);
+    double delta_theta = angleDiff(theta_curr, theta_prev);
+    rot1_ = std::atan2(dy, dx);
+    trans_ = delta_trans;
+    rot2_ = angleDiff(theta_curr, rot1_);
 
     const bool moved =
         (delta_trans >= min_trans_) ||
@@ -41,9 +41,9 @@ bool ActionModel::processOdometry(const nav_msgs::msg::Odometry& odom)
     if (moved) {
         // TODO #2: calcuate standard deviations (alpha-model)
         // Hint: use k1_ and k2_ member variables
-        rot1_std_  = 0;
-        trans_std_ = 0;
-        rot2_std_  = 0;
+        rot1_std_  = k1_ * abs(rot1_);
+        trans_std_ = k2_ * abs(trans_);
+        rot2_std_  = k1_ * abs(rot2_);
     }
 
     prev_odom_ = odom;
@@ -60,12 +60,23 @@ geometry_msgs::msg::Pose ActionModel::propagateParticle(const geometry_msgs::msg
     //       double sample = dist(random_gen);
     //       where mean should be the odometry
     // Replace 0s with the correct expressions
-    double sampled_rot1  = 0.0;
-    double sampled_trans = 0.0;
-    double sampled_rot2  = 0.0; 
+
+
+    std::normal_distribution<double> rot1Gauss(0.0, rot1_std_);
+    std::normal_distribution<double> rot2Gauss(0.0, rot2_std_);
+    std::normal_distribution<double> transGauss(0.0, trans_std_);
+
+    double sampled_rot1  = rot1Gauss(random_gen);
+    double sampled_trans = transGauss(random_gen);
+    double sampled_rot2  = rot2Gauss(random_gen);
 
     // TODO #4: Update particle position and orientation based on sampled motion
     // Replace 0s with the correct expressions
+
+    // Equation for this on the slides (in matrix form)
+    // I think I need to get back to the original message by inverting the RTR from the current
+    // odometry and then base it on that? 
+
     geometry_msgs::msg::Pose new_pose;
     new_pose.position.x = 0;
     new_pose.position.y = 0;
