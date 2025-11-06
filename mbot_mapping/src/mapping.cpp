@@ -87,16 +87,25 @@ std::vector<std::pair<int, int>> bresenhamRayTrace(
     // TODO #1: Implement Bresenham's algorithm
     int dx = abs(x1 - x0);
     int dy = abs(y1 - y0);
-    int sx = x1 - x0;
-    int sy = y1 - y0;
+    int sx = (x0 < x1) ? 1 : -1;
+    int sy = (y0 < y1) ? 1 : -1;
     int err = dx - dy;
     int x = x0;
     int y = y0;
-    cells.clear();
-    cells.emplace_back(x, y);
-    while(x != x1 || y != y1){
+    while(true){
+        cells.emplace_back(x, y);
+        if (x == x1 && y == y1)
+            break;
+        
         int e2 = 2 * err;
-        // Incomplete
+        if(e2 >= -dy){
+            err = err - dy;
+            x = x + sx;
+        }
+        if(e2 <= dx){
+            err = err + dx;
+            y = y + sy;
+        }
     }
 
     return cells;
