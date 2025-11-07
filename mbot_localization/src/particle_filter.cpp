@@ -135,7 +135,8 @@ geometry_msgs::msg::Pose ParticleFilter::computeBestEstimate(const nav2_msgs::ms
     sort(sortedParticles.begin(), sortedParticles.end(), compare);
 
     
-    for(int i = sortedParticles.size(); i > particleCount; i--)
+
+    while(sortedParticles.size() > (size_t) particleCount)
     {
         sortedParticles.pop_back();
     }
