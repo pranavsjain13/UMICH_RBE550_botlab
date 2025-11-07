@@ -118,17 +118,45 @@ nav2_msgs::msg::ParticleCloud ParticleFilter::weightParticles(const nav2_msgs::m
     return posterior;
 }
 
+// Function to compare particles as greater or less than based on their assigned weight
+bool compare(nav2_msgs::msg::Particle a, nav2_msgs::msg::Particle b)
+{
+    return a.weight > b.weight;
+}
+
 // Compute pose estimate
 geometry_msgs::msg::Pose ParticleFilter::computeBestEstimate(const nav2_msgs::msg::ParticleCloud& cloud) const
 {
     double x=0.0, y=0.0, cos_sum=0.0, sin_sum=0.0;
 
+    double frac = 0.1;
+    int particleCount = num_particles_ * frac;
+
+    std::vector<nav2_msgs::msg::Particle> sortedParticles = cloud.particles;
+    sort(sortedParticles.begin(), sortedParticles.end(), compare);
+
+    int i = sortedParticles.size();
+    for(i; i > particleCount; i--)
+    {
+        sortedParticles.pop_back();
+    }
+
+    geometry_msgs::msg::Pose est;
+
+    double weightSum = 0;
+    for(auto& p : sortedParticles)
+    {
+        x += p.weight * p.pose.position.x;
+        y += p.weight * p.pose.position.y;
+        sin_sum += p.weight * sin(yawFromQuaternion(p.pose.orientation));
+        cos_sum += p.weight * cos(yawFromQuaternion(p.pose.orientation));
+        weightSum += p.weight;
+    }
+
     // TODO #5: Compute the best estimate pose
     // Fill in x, y, cos_sum, sin_sum
-    
-    geometry_msgs::msg::Pose est;
-    est.position.x = x;
-    est.position.y = y;
+    est.position.x = x / weightSum;
+    est.position.y = y / weightSum;
     est.position.z = 0.0;
     setOrientationFromYaw(est, std::atan2(sin_sum, cos_sum));
     return est;
