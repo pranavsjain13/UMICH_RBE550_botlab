@@ -92,6 +92,7 @@ private:
     {
         map_ = *msg;
         // TODO #1: Obstacle distance grid - obstacle_distance_grid.cpp
+        // IMPLEMENTED
         // Compute distance grid from the received map
         dist_grid_.computeDistFromMap(map_);
         have_map_ = true;

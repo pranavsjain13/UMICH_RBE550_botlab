@@ -36,6 +36,7 @@ geometry_msgs::msg::Pose ParticleFilter::update(const nav_msgs::msg::Odometry&  
                                                 const ObstacleDistanceGrid&        dist_grid)
 {
     // TODO #1: Implement processOdometry - check action_model.cpp
+    // IMPLEMENTED
     bool moved = action_model_.processOdometry(odom);
 
     nav2_msgs::msg::ParticleCloud resampled_particles = systematicResample();
@@ -52,6 +53,23 @@ nav2_msgs::msg::ParticleCloud ParticleFilter::systematicResample() const
     nav2_msgs::msg::ParticleCloud resampled;
     resampled.particles.reserve(num_particles_);
 
+    double M_inv = 1 / num_particles_;
+    double r = (random_gen() /  random_gen.max()) * M_inv;
+    int m = 1;
+    double c = particle_cloud_.particles[0].weight;
+    int i = 1;
+
+    // Resample based on weight (low variance resampling)
+    for(int m = 1; m < num_particles_; m++)
+    {
+        double U = r + (m-1) * M_inv;
+        while(U > c)
+        {
+            i++;
+            c += particle_cloud_.particles[i].weight;
+        }
+        resampled.particles.push_back(particle_cloud_.particles[i]);
+    }
 
     return resampled;
 }
@@ -66,6 +84,7 @@ nav2_msgs::msg::ParticleCloud ParticleFilter::propagate(const nav2_msgs::msg::Pa
         nav2_msgs::msg::Particle q = particle;
         // TODO #3: Propagate each resampled particles through the action model
         // Implement propagateParticle function in action_model.cpp
+        // IMPLEMENTED
         q.pose = action_model_.propagateParticle(particle.pose);
         prior.particles.push_back(std::move(q));
     }
