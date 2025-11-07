@@ -219,10 +219,10 @@ private:
         // Safety limits
         // cmd.linear.x = std::clamp(cmd.linear.x, -0.3, 0.3);
         // cmd.angular.z = std::clamp(cmd.angular.z, -1.0, 1.0);
-        // cmd.linear.x = std::clamp(cmd.linear.x, -0.2, 0.2);
-        // cmd.angular.z = std::clamp(cmd.angular.z, -3.14/4, 3.14/4);
-        cmd.linear.x = std::clamp(cmd.linear.x, -0.6, 0.6);
-        cmd.angular.z = std::clamp(cmd.angular.z, -3.14/1, 3.14/1);
+        cmd.linear.x = std::clamp(cmd.linear.x, -0.2, 0.2);
+        cmd.angular.z = std::clamp(cmd.angular.z, -3.14/4, 3.14/4);
+        // cmd.linear.x = std::clamp(cmd.linear.x, -0.6, 0.6);
+        // cmd.angular.z = std::clamp(cmd.angular.z, -3.14/1, 3.14/1);
 
         cmd.linear.x = low_pass_filter(cmd.linear.x, lin_filtered_, lin_tau_, dt_);
         cmd.angular.z = low_pass_filter(cmd.angular.z, ang_filtered_, ang_tau_, dt_);
