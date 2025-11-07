@@ -55,7 +55,6 @@ nav2_msgs::msg::ParticleCloud ParticleFilter::systematicResample() const
 
     double M_inv = 1 / num_particles_;
     double r = (random_gen() /  random_gen.max()) * M_inv;
-    int m = 1;
     double c = particle_cloud_.particles[0].weight;
     int i = 1;
 
@@ -135,8 +134,8 @@ geometry_msgs::msg::Pose ParticleFilter::computeBestEstimate(const nav2_msgs::ms
     std::vector<nav2_msgs::msg::Particle> sortedParticles = cloud.particles;
     sort(sortedParticles.begin(), sortedParticles.end(), compare);
 
-    int i = sortedParticles.size();
-    for(i; i > particleCount; i--)
+    
+    for(int i = sortedParticles.size(); i > particleCount; i--)
     {
         sortedParticles.pop_back();
     }
