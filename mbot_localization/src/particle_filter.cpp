@@ -128,23 +128,10 @@ geometry_msgs::msg::Pose ParticleFilter::computeBestEstimate(const nav2_msgs::ms
 {
     double x=0.0, y=0.0, cos_sum=0.0, sin_sum=0.0;
 
-    double frac = 0.1;
-    int particleCount = num_particles_ * frac;
-
-    std::vector<nav2_msgs::msg::Particle> sortedParticles = cloud.particles;
-    sort(sortedParticles.begin(), sortedParticles.end(), compare);
-
-    
-
-    while(sortedParticles.size() > (size_t) particleCount)
-    {
-        sortedParticles.pop_back();
-    }
-
     geometry_msgs::msg::Pose est;
 
     double weightSum = 0;
-    for(auto& p : sortedParticles)
+    for(auto& p : cloud.particles)
     {
         x += p.weight * p.pose.position.x;
         y += p.weight * p.pose.position.y;
@@ -157,6 +144,8 @@ geometry_msgs::msg::Pose ParticleFilter::computeBestEstimate(const nav2_msgs::ms
     // Fill in x, y, cos_sum, sin_sum
     est.position.x = x / weightSum;
     est.position.y = y / weightSum;
+    sin_sum /= weightSum;
+    cos_sum /= weightSum;
     est.position.z = 0.0;
     setOrientationFromYaw(est, std::atan2(sin_sum, cos_sum));
     return est;

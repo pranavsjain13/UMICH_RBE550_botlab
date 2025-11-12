@@ -4,6 +4,7 @@
 #include <random>
 #include <utility>
 #include <cmath>
+#include <iostream>
 
 using namespace mbot_localization;
 
@@ -30,23 +31,44 @@ bool ActionModel::processOdometry(const nav_msgs::msg::Odometry& odom)
     // Replace 0s with the correct expressions
     double delta_trans = sqrt(dx*dx + dy*dy);
     double delta_theta = angleDiff(theta_curr, theta_prev);
-    rot1_ = std::atan2(dy, dx);
+
+    double direction = 1;
+
+    rot1_ = std::atan2(dy, dx)-theta_prev;
+
+    if(std::abs(rot1_) > M_PI/2.0){
+        rot1_ = angleDiff(M_PI,rot1_);
+        direction = -1;
+    }
+
     trans_ = delta_trans;
-    rot2_ = angleDiff(theta_curr, rot1_);
+    rot2_ = angleDiff(delta_theta, rot1_);
 
     const bool moved =
         (delta_trans >= min_trans_) ||
         (std::abs(delta_theta) >= min_rot_);
 
+
+
     if (moved) {
+        std::cout << "Rot 1_: " << rot1_ << std::endl;
+        std::cout << "Rot 2_: " << rot2_ << std::endl;
+        std::cout << "Trans_: " << trans_ << "\n" << std::endl;
         // TODO #2: calcuate standard deviations (alpha-model)
         // Hint: use k1_ and k2_ member variables
-        rot1_std_  = k1_ * abs(rot1_);
-        trans_std_ = k2_ * abs(trans_);
-        rot2_std_  = k1_ * abs(rot2_);
+        rot1_std_  = k1_ * std::abs(rot1_);
+        trans_std_ = k2_ * std::abs(trans_);
+        rot2_std_  = k1_ * std::abs(rot2_);
+
+        std::cout << "Rot 1_std: " << rot1_std_ << std::endl;
+        std::cout << "Rot 2_std: " << rot2_std_ << std::endl;
+        std::cout << "Trans_std: " << trans_std_ << "\n" << std::endl;
     }
 
-    prev_odom_ = odom;
+
+    trans_ *= direction;
+
+   setOdomReference(odom);
 
     return moved;
 }
@@ -62,21 +84,34 @@ geometry_msgs::msg::Pose ActionModel::propagateParticle(const geometry_msgs::msg
     // Replace 0s with the correct expressions
 
 
-    std::normal_distribution<double> rot1Gauss(0.0, rot1_std_);
-    std::normal_distribution<double> rot2Gauss(0.0, rot2_std_);
-    std::normal_distribution<double> transGauss(0.0, trans_std_);
+    std::normal_distribution<double> rot1Gauss(0, rot1_std_);
+    std::normal_distribution<double> rot2Gauss(0, rot2_std_);
+    std::normal_distribution<double> transGauss(0, trans_std_);
 
     double rot1_e  = rot1Gauss(random_gen);
     double trans_e = transGauss(random_gen);
     double rot2_e  = rot2Gauss(random_gen);
+
+    // std::cout << "Rot 1_std:" << rot1_std_ << std::endl;
+    // std::cout << "Rot 2_std:" << rot2_std_ << std::endl;
+    // std::cout << "Trans_std:" << trans_std_ << "\n" << std::endl;
+
 
     double particle_yaw = yawFromQuaternion(pose.orientation);
 
     // TODO #4: Update particle position and orientation based on sampled motion
     // Replace 0s with the correct expressions
     geometry_msgs::msg::Pose new_pose;
+    // new_pose.position.x += trans_e + std::cos(particle_yaw + rot1_e);
+    // new_pose.position.y += trans_e + std::cos(particle_yaw + rot2_e);
+
+    // setOrientationFromYaw(new_pose, wrapToPi(particle_yaw + rot1_e + rot2_e));
+
     new_pose.position.x = pose.position.x + (trans_ + trans_e) * cos(particle_yaw + rot1_ + rot1_e);
     new_pose.position.y = pose.position.y + (trans_ + trans_e) * sin(particle_yaw + rot1_ + rot1_e);
+
+    // std::cout << "Old Pose - (X: " << pose.position.x << ", Y: " << pose.position.y << ")" << std::endl;
+    // std::cout << "New Pose - (X: " << new_pose.position.x << ", Y: " << new_pose.position.y << ")\n" << std::endl;
 
     // theta_t = theta_t-1 + (alpha + (dtheta - alpha) + e1 + e2)
     setOrientationFromYaw(new_pose, wrapToPi(particle_yaw + (rot1_ + rot2_) + rot1_e + rot2_e));
