@@ -39,7 +39,11 @@ geometry_msgs::msg::Pose ParticleFilter::update(const nav_msgs::msg::Odometry&  
     // IMPLEMENTED
     bool moved = action_model_.processOdometry(odom);
 
-    nav2_msgs::msg::ParticleCloud resampled_particles = systematicResample();
+
+    // don't we want to avoid resampling if we haven't moved?(I added this line instead of the other)
+    // nav2_msgs::msg::ParticleCloud resampled_particles = systematicResample();
+
+    nav2_msgs::msg::ParticleCloud resampled_particles = moved ? systematicResample() : particle_cloud_;
     nav2_msgs::msg::ParticleCloud prior = moved ? propagate(resampled_particles) : resampled_particles;
     particle_cloud_ = weightParticles(prior, scan, dist_grid);
     pose_estimate_ = computeBestEstimate(particle_cloud_);
@@ -54,7 +58,7 @@ nav2_msgs::msg::ParticleCloud ParticleFilter::systematicResample() const
     resampled.particles.reserve(num_particles_);
 
     double M_inv = 1 / num_particles_;
-    double r = (random_gen() /  random_gen.max()) * M_inv;
+    double r = (std::uniform_real_distribution<double>(0.0, 1.0)(random_gen)) * M_inv;
     double c = particle_cloud_.particles[0].weight;
     int i = 1;
 

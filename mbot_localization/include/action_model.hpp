@@ -37,8 +37,8 @@ private:
     nav_msgs::msg::Odometry prev_odom_;
 
     // Motion-model parameters (alpha values from Probabilistic Robotics)
-    double k1_{1};          // rotational noise coefficient
-    double k2_{1};          // translational noise coefficient
+    double k1_{0.1};          // rotational noise coefficient
+    double k2_{0.1};          // translational noise coefficient
     double min_trans_{0.0025}; // [m] ignore motion below this
     double min_rot_ {0.02};    // [rad] ignore rotation below this
 
