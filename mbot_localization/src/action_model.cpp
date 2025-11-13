@@ -29,17 +29,17 @@ bool ActionModel::processOdometry(const nav_msgs::msg::Odometry& odom)
 
     // TODO #1: Compute the rotation-translation-rotation motion components
     // Replace 0s with the correct expressions
-    double delta_trans = sqrt(dx*dx + dy*dy);
+    double delta_trans = std::sqrt(dx*dx + dy*dy);
 
-    double delta_theta = theta_curr - theta_prev; // an older example didn't use angleDiff for this, switch back if necessary
-    // double delta_theta = angleDiff(theta_curr, theta_prev); 
+    // double delta_theta = theta_curr - theta_prev; // an older example didn't use angleDiff for this, switch back if necessary
+    double delta_theta = angleDiff(theta_curr, theta_prev); 
 
     double direction = 1;
 
-    rot1_ = std::atan2(dy, dx) - theta_prev;
+    rot1_ = angleDiff(std::atan2(dy, dx), theta_prev);
 
     if(std::abs(rot1_) > M_PI/2.0){
-        rot1_ = angleDiff(M_PI,rot1_);
+        rot1_ = angleDiff(rot1_, M_PI);
         direction = -1;
     }
 
@@ -119,6 +119,9 @@ geometry_msgs::msg::Pose ActionModel::propagateParticle(const geometry_msgs::msg
 
     // theta_t = theta_t-1 + (alpha + (dtheta - alpha) + e1 + e2)
     setOrientationFromYaw(new_pose, wrapToPi(particle_yaw + (rot1_ + rot2_) + rot1_e + rot2_e));
+
+
+    
 
 
     return new_pose;

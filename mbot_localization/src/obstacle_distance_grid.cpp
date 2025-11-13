@@ -110,7 +110,7 @@ void ObstacleDistanceGrid::computeDistances()
         // Build unary cost: 0 at obstacles, INF elsewhere
         for (int x = 0; x < W; ++x) {
             const int idx = y * W + x;
-            const bool is_obstacle = (occupancy_[idx] != 0);
+            const bool is_obstacle = (occupancy_[idx] >= 50);
             f_row[x] = is_obstacle ? 0.0f : INF;
         }
 
@@ -144,8 +144,7 @@ void ObstacleDistanceGrid::computeDistances()
     }
 
     // If you have a grid resolution (meters per cell), multiply here:
-    // const float res = resolution_;
-    // for (float& v : distances_) v = std::sqrt(v) * res;  // (if you kept squared)
+    for (float& v : distances_) v = v * resolution_;  // (if you kept squared)
     // (We already took sqrt above; if you want meters: for (auto& v: distances_) v *= res;)
 }
 
