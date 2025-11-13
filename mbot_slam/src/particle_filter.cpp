@@ -55,6 +55,43 @@ nav2_msgs::msg::ParticleCloud ParticleFilter::systematicResample() const
     nav2_msgs::msg::ParticleCloud resampled;
     resampled.particles.reserve(num_particles_);
 
+    nav2_msgs::msg::ParticleCloud pCloud = particle_cloud_;
+
+    // Ensure that the particle weights are normalized
+    double wSum = 0;
+    for(int idx = 0; idx < num_particles_; idx++)
+    {
+        wSum += pCloud.particles[idx].weight;   
+    }
+    for(int idx = 0; idx < num_particles_; idx++)
+    {
+        pCloud.particles[idx].weight = pCloud.particles[idx].weight / wSum;
+    }
+
+    // Initialize stuff
+    double M_inv = 1.0/num_particles_;
+    double r = std::uniform_real_distribution<double>(0.0, M_inv)(random_gen);
+    double c = pCloud.particles[0].weight;
+    int i = 0;
+
+    for(int m = 0; m < num_particles_; m++)
+    {
+        double U = r + (m) * M_inv;
+
+        while(U > c)
+        {
+            i++;
+            c += pCloud.particles[i].weight;
+        }
+        resampled.particles.push_back(pCloud.particles[i]);
+    }
+
+    // Put weights back to a uniform distribution
+    for(int idx = 0; idx < num_particles_; idx++)
+    {
+        resampled.particles[idx].weight = 1.0/num_particles_;
+    }
+
 
     return resampled;
 }
@@ -109,8 +146,19 @@ geometry_msgs::msg::Pose ParticleFilter::computeBestEstimate(const nav2_msgs::ms
 
     // TODO #5: Compute the best estimate pose
     // Fill in x, y, cos_sum, sin_sum
-    
+
     geometry_msgs::msg::Pose est;
+
+    double weightSum = 0;
+    for(auto& p : cloud.particles)
+    {
+        x += p.weight * p.pose.position.x;
+        y += p.weight * p.pose.position.y;
+        sin_sum += p.weight * sin(yawFromQuaternion(p.pose.orientation));
+        cos_sum += p.weight * cos(yawFromQuaternion(p.pose.orientation));
+        weightSum += p.weight;
+    }
+    
     est.position.x = x;
     est.position.y = y;
     est.position.z = 0.0;

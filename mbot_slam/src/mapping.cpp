@@ -22,6 +22,7 @@ void OccupancyGrid::markCellOccupied(int x, int y)
         if (std::isnan(data_[idx])) data_[idx] = 0.0f;
         // TODO #2: Update log-odds for occupied cell
         // Hints: Utilize LogOdds variables from header file
+        data_[idx] = std::clamp(data_[idx] + kHitLogOdds, kMinLogOdds, kMaxLogOdds);
     }
 }
 
@@ -33,6 +34,7 @@ void OccupancyGrid::markCellFree(int x, int y)
         if (std::isnan(data_[idx])) data_[idx] = 0.0f;
         // TODO #3: Update log-odds for free cell
         // Hints: Utilize LogOdds variables from header file
+        data_[idx] = std::clamp(data_[idx] + kMissLogOdds, kMinLogOdds, kMaxLogOdds);
     }
 }
 
@@ -86,6 +88,28 @@ std::vector<std::pair<int, int>> bresenhamRayTrace(
     int y1 = grid.worldToGridY(end_y);
 
     // TODO #1: Implement Bresenham's algorithm
+    int dx = abs(x1 - x0);
+    int dy = abs(y1 - y0);
+    int sx = (x0 < x1) ? 1 : -1;
+    int sy = (y0 < y1) ? 1 : -1;
+    int err = dx - dy;
+    int x = x0;
+    int y = y0;
+    while(true){
+        cells.emplace_back(x, y);
+        if (x == x1 && y == y1)
+            break;
+        
+        int e2 = 2 * err;
+        if(e2 >= -dy){
+            err = err - dy;
+            x = x + sx;
+        }
+        if(e2 <= dx){
+            err = err + dx;
+            y = y + sy;
+        }
+    }
 
     return cells;
 }

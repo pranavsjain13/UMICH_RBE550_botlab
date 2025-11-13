@@ -156,6 +156,15 @@ private:
                 // TODO #4: update the grid based on ray_cells here
                 // We have a vector of cells along the ray, how to mark them?
                 // Hints: use grid_.markCellFree(x_idx, y_idx) and grid_.markCellOccupied(x_idx, y_idx)
+                for (size_t i = 0; i < ray_cells.size() - 1; i++) {
+                    int x_i = ray_cells[i].first;
+                    int y_i = ray_cells[i].second;
+                    grid_.markCellFree(x_i, y_i);
+                }
+
+                int x_end = ray_cells.back().first;
+                int y_end = ray_cells.back().second;
+                grid_.markCellOccupied(x_end, y_end);
             }
         }
 

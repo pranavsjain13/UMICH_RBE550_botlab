@@ -51,5 +51,30 @@ void ObstacleDistanceGrid::computeDistances()
     }
 
     // How would you implement the rest of the distance computation here? BFS is a common approach.
+    const int dx[8] = {1, -1, 0, 0,  1,  1, -1, -1};
+    const int dy[8] = {0,  0, 1, -1, 1, -1,  1, -1};
+    const float step_cost[8] = {1, 1, 1, 1, std::sqrt(2.0f), std::sqrt(2.0f), std::sqrt(2.0f), std::sqrt(2.0f)};
+
+    while (!queue.empty()) {
+        GridCell cell = queue.front();
+        queue.pop();
+
+        int idx = cell.y * width_ + cell.x;
+        float current_dist = distances_[idx];
+
+        for (int i = 0; i < 8; ++i) {
+            int nx = cell.x + dx[i];
+            int ny = cell.y + dy[i];
+            if (!isCellInGrid(nx, ny)) continue;
+
+            int nidx = ny * width_ + nx;
+            float new_dist = current_dist + step_cost[i] * resolution_;
+
+            if (new_dist < distances_[nidx]) {
+                distances_[nidx] = new_dist;
+                queue.emplace(nx, ny);
+            }
+        }
+    }
 }
 

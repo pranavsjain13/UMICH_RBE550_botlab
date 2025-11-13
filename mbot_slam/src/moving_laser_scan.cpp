@@ -12,6 +12,10 @@ inline geometry_msgs::msg::Point linearInterpolatePoint(const geometry_msgs::msg
 {
     geometry_msgs::msg::Point out;
     // TODO #2: Linear interpolation along x, y, z
+    out.x = a.x + t * (b.x - a.x);
+    out.y = a.y + t * (b.y - a.y);
+    out.z = a.z + t * (b.z - a.z);
+
     return out;
 }
 
@@ -49,10 +53,20 @@ void MovingLaserScan::interpolateRay(const sensor_msgs::msg::LaserScan& scan,
         }
 
         // TODO #1: Fill up linearInterpolatePoint to get origin
+        float t = i / (num_rays - 1.0f);
+        geometry_msgs::msg::Point origin = linearInterpolatePoint(start_pose.position, end_pose.position, t);
+
         // TODO #3: Calculate beam's interpolated angle
+        float beam_angle = scan.angle_min + i * scan.angle_increment;
+        double current_yaw = yaw_start + t * delta_yaw;
+        double world_beam_angle = mbot_slam::wrapToPi(current_yaw + beam_angle);
 
         InterpolatedRay ray;
         // TODO #4: Fill in the ray fields
+        ray.origin = origin;
+        ray.range = range;
+        ray.theta = world_beam_angle;
+        
         rays_.push_back(ray);
     }
 }

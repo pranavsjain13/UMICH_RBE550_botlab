@@ -32,7 +32,15 @@ bool SensorModel::getDistanceAt(double world_x, double world_y, const ObstacleDi
     // TODO #1: Bilinear interpolation for distance
     // Hint: use grid.getDistance(x, y) to get distance at integer cell (x, y)
     //       e.g., grid.getDistance(x0, y0)
-    distance = 0;
+    double d00 = grid.getDistance(x0, y0);
+    double d10 = grid.getDistance(x1, y0);
+    double d01 = grid.getDistance(x0, y1);
+    double d11 = grid.getDistance(x1, y1);
+
+    double tx = gx-x0;
+    double ty = gy-y0;
+    distance = (1-tx)*(1-ty)*d00 + tx*(1-ty)*d10 + (1-tx)*ty*d01 + tx*ty*d11;
+
     return true;
 }
 
@@ -66,14 +74,18 @@ double SensorModel::likelihood(const geometry_msgs::msg::Pose&    pose,
 
         // TODO #2: Compute uniform probability distribution over range
         // Hint: p_uniform = 1.0 / (range_max - range_min)
-        const double p_uniform = 0.0;
+        const double p_uniform = 1.0 / (scan.range_max - scan.range_min);
 
         // TODO #3: Compute sensor likelihood for this ray
         // Hint: 
         //       Compute Gaussian p_hit = exp(-(d²) / (2σ²)) where σ = sigma_hit_
         //       Then mixture model p = Z_HIT * p_hit + Z_RAND * p_uniform
-        const double p_hit = 0.0;
-        const double p = 0.0;
+
+        const double Z_HIT = 0.9;
+        const double Z_RAND = 1 - Z_HIT;
+        
+        const double p_hit = exp(-(distance_to_obstacle*distance_to_obstacle)/(2*(sigma_hit_*sigma_hit_)))/std::sqrt(2*M_PI*sigma_hit_);
+        const double p = Z_HIT * p_hit + Z_RAND * p_uniform;
 
         log_sum += std::log(p);
         ++used;
