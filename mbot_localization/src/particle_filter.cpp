@@ -41,9 +41,8 @@ geometry_msgs::msg::Pose ParticleFilter::update(const nav_msgs::msg::Odometry&  
 
 
     // don't we want to avoid resampling if we haven't moved?(I added this line instead of the other)
-    // nav2_msgs::msg::ParticleCloud resampled_particles = systematicResample();
-
-    nav2_msgs::msg::ParticleCloud resampled_particles = moved ? systematicResample() : particle_cloud_;
+    nav2_msgs::msg::ParticleCloud resampled_particles = systematicResample();
+    // nav2_msgs::msg::ParticleCloud resampled_particles = moved ? systematicResample() : particle_cloud_;
     nav2_msgs::msg::ParticleCloud prior = moved ? propagate(resampled_particles) : resampled_particles;
     particle_cloud_ = weightParticles(prior, scan, dist_grid);
     pose_estimate_ = computeBestEstimate(particle_cloud_);
@@ -55,25 +54,45 @@ nav2_msgs::msg::ParticleCloud ParticleFilter::systematicResample() const
 {
     // TODO #2: Resample the particles
     nav2_msgs::msg::ParticleCloud resampled;
+
     resampled.particles.reserve(num_particles_);
+    nav2_msgs::msg::ParticleCloud pCloud = particle_cloud_;
 
-    double M_inv = 1 / num_particles_;
-    double r = (std::uniform_real_distribution<double>(0.0, 1.0)(random_gen)) * M_inv;
-    double c = particle_cloud_.particles[0].weight;
-    int i = 1;
-
-    // Resample based on weight (low variance resampling)
-    for(int m = 1; m < num_particles_; m++)
+    // Ensure that the particle weights are normalized
+    double wSum = 0;
+    for(int idx = 0; idx < num_particles_; idx++)
     {
-        double U = r + (m-1) * M_inv;
+        wSum += pCloud.particles[idx].weight;   
+    }
+    for(int idx = 0; idx < num_particles_; idx++)
+    {
+        pCloud.particles[idx].weight = pCloud.particles[idx].weight / wSum;
+    }
+
+    // Initialize stuff
+    double M_inv = 1/num_particles_;
+    double r = std::uniform_real_distribution<double>(0.0, M_inv)(random_gen);
+    double c = pCloud.particles[0].weight;
+    int i = 0;
+
+    for(int m = 0; m < num_particles_; m++)
+    {
+        double U = r + (m) * M_inv;
+
         while(U > c)
         {
             i++;
-            c += particle_cloud_.particles[i].weight;
+            c += pCloud.particles[i].weight;
         }
-        resampled.particles.push_back(particle_cloud_.particles[i]);
+        resampled.particles.push_back(pCloud.particles[i]);
     }
 
+    // Put weights back to a uniform distribution
+    for(int idx = 0; idx < num_particles_; idx++)
+    {
+        resampled.particles[idx].weight = 1/num_particles_;
+    }
+    
     return resampled;
 }
 
