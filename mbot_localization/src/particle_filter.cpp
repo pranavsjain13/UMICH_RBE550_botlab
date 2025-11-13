@@ -5,6 +5,7 @@
 #include <numeric>
 #include <random>
 #include <cmath>
+#include <iostream>
 
 using namespace mbot_localization;
 
@@ -70,7 +71,7 @@ nav2_msgs::msg::ParticleCloud ParticleFilter::systematicResample() const
     }
 
     // Initialize stuff
-    double M_inv = 1/num_particles_;
+    double M_inv = 1.0/num_particles_;
     double r = std::uniform_real_distribution<double>(0.0, M_inv)(random_gen);
     double c = pCloud.particles[0].weight;
     int i = 0;
@@ -90,7 +91,7 @@ nav2_msgs::msg::ParticleCloud ParticleFilter::systematicResample() const
     // Put weights back to a uniform distribution
     for(int idx = 0; idx < num_particles_; idx++)
     {
-        resampled.particles[idx].weight = 1/num_particles_;
+        resampled.particles[idx].weight = 1.0/num_particles_;
     }
     
     return resampled;
@@ -137,6 +138,7 @@ nav2_msgs::msg::ParticleCloud ParticleFilter::weightParticles(const nav2_msgs::m
 
     // Normalize
     for (auto& p : posterior.particles) p.weight /= sum_w;
+
     return posterior;
 }
 

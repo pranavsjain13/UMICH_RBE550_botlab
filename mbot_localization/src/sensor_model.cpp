@@ -84,7 +84,7 @@ double SensorModel::likelihood(const geometry_msgs::msg::Pose&    pose,
         // Hint: 
         //       Compute Gaussian p_hit = exp(-(d²) / (2σ²)) where σ = sigma_hit_
         //       Then mixture model p = Z_HIT * p_hit + Z_RAND * p_uniform
-        const double Z_HIT = 0.8;
+        const double Z_HIT = 0.9;
         const double Z_RAND = 1 - Z_HIT;
 
         // const double p_hit = exp(-(distance*distance)/(2*(sigma_hit_*sigma_hit_)));

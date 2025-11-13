@@ -53,22 +53,22 @@ bool ActionModel::processOdometry(const nav_msgs::msg::Odometry& odom)
 
 
     if (moved) {
-        std::cout << "Rot 1_: " << rot1_ << std::endl;
-        std::cout << "Rot 2_: " << rot2_ << std::endl;
-        std::cout << "Trans_: " << trans_ << "\n" << std::endl;
+        // std::cout << "Rot 1_: " << rot1_ << std::endl;
+        // std::cout << "Rot 2_: " << rot2_ << std::endl;
+        // std::cout << "Trans_: " << trans_ << "\n" << std::endl;
         // TODO #2: calcuate standard deviations (alpha-model)
         // Hint: use k1_ and k2_ member variables
         // rot1_std_  = k1_ * std::abs(rot1_);
         // trans_std_ = k2_ * std::abs(trans_);
         // rot2_std_  = k1_ * std::abs(rot2_);
 
-        rot1_std_  = std::sqrt(k1_ * std::abs(rot1_)); // a non ROS2 example from Dr. Gaskell uses the sqrt of the value on the slides
-        trans_std_ = std::sqrt(k2_ * std::abs(trans_));
-        rot2_std_  = std::sqrt(k1_ * std::abs(rot2_));
+        rot1_std_  = k1_ * std::abs(rot1_); // a non ROS2 example from Dr. Gaskell uses the sqrt of the value on the slides
+        trans_std_ = k2_ * std::abs(trans_);
+        rot2_std_  = k1_ * std::abs(rot2_);
 
-        std::cout << "Rot 1_std: " << rot1_std_ << std::endl;
-        std::cout << "Rot 2_std: " << rot2_std_ << std::endl;
-        std::cout << "Trans_std: " << trans_std_ << "\n" << std::endl;
+        // std::cout << "Rot 1_std: " << rot1_std_ << std::endl;
+        // std::cout << "Rot 2_std: " << rot2_std_ << std::endl;
+        // std::cout << "Trans_std: " << trans_std_ << "\n" << std::endl;
     }
 
     trans_ *= direction;
@@ -120,21 +120,6 @@ geometry_msgs::msg::Pose ActionModel::propagateParticle(const geometry_msgs::msg
     // theta_t = theta_t-1 + (alpha + (dtheta - alpha) + e1 + e2)
     setOrientationFromYaw(new_pose, wrapToPi(particle_yaw + (rot1_ + rot2_) + rot1_e + rot2_e));
 
-
-    // The following is basically what Dr. Gaskell had
-
-    // Get particle yaw
-    // double particle_yaw = yawFromQuaternion(pose.orientation);
-
-    // // Sample from each distribution
-    // double sampledRot1 = std::normal_distribution<double>(rot1_, rot1_std_)(random_gen);
-    // double sampledRot2 = std::normal_distribution<double>(rot2_, rot2_std_)(random_gen);
-    // double sampledTrans = std::normal_distribution<double>(trans_, trans_std_)(random_gen);
-
-    // // Apply to the new sample
-    // new_pose.position.x += sampledTrans * cos(particle_yaw + sampledRot1);
-    // new_pose.position.y += sampledTrans * sin(particle_yaw + sampledRot1);
-    // setOrientationFromYaw(new_pose, wrapToPi(particle_yaw + sampledRot1 + sampledRot2));
 
     return new_pose;
 }
