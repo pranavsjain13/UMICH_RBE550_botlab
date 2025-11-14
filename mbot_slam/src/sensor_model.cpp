@@ -63,7 +63,7 @@ double SensorModel::likelihood(const geometry_msgs::msg::Pose&    pose,
 
         const double scan_angle = scan.angle_min + static_cast<double>(i) * scan.angle_increment;
         // Lidar is mounted backward (180 degree offset from base_footprint)
-        double world_angle = scan_angle + robot_yaw + M_PI;
+        double world_angle = scan_angle + robot_yaw;
         world_angle = wrapToPi(world_angle);  // Normalize to (-π, π]
 
         const double endpoint_x = robot_x + range * std::cos(world_angle);

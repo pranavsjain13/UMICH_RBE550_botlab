@@ -58,7 +58,7 @@ void MovingLaserScan::interpolateRay(const sensor_msgs::msg::LaserScan& scan,
 
         // TODO #3: Calculate beam's interpolated angle
         float beam_angle = scan.angle_min + i * scan.angle_increment;
-        double current_yaw = yaw_start + t * delta_yaw;
+        double current_yaw = yaw_start + t * delta_yaw + M_PI;
         double world_beam_angle = mbot_slam::wrapToPi(current_yaw + beam_angle);
 
         InterpolatedRay ray;

@@ -12,14 +12,14 @@ public:
         mbot_setpoint::msg::Pose2DArray goal_array;
         goal_array.poses = {            
             pose(0.61, 0.0, 0.0),
-            // pose(0.61, -0.61, -M_PI_2),
-            // pose(1.22, -0.61, 0.0),
-            // pose(1.22, 0.61, M_PI_2),
-            // pose(1.83, 0.61, 0.0),
-            // pose(1.83, -0.61, -M_PI_2),
-            // pose(2.44, -0.61, 0.0),
-            // pose(2.44, 0.0, M_PI_2),
-            // pose(3.05, 0.0, 0.0)
+            pose(0.61, -0.61, -M_PI_2),
+            pose(1.22, -0.61, 0.0),
+            pose(1.22, 0.61, M_PI_2),
+            pose(1.83, 0.61, 0.0),
+            pose(1.83, -0.61, -M_PI_2),
+            pose(2.44, -0.61, 0.0),
+            pose(2.44, 0.0, M_PI_2),
+            pose(3.05, 0.0, 0.0)
         };
 
         pub_->publish(goal_array);
