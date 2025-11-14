@@ -42,9 +42,9 @@ bool ActionModel::processOdometry(const nav_msgs::msg::Odometry& odom)
     if (moved) {
         // TODO #2: calcuate standard deviations (alpha-model)
         // Hint: use k1_ and k2_ member variables
-        rot1_std_  = std::sqrt(k1_ * std::abs(rot1_) + k2_ * trans_);
-        trans_std_ = std::sqrt(k1_ * trans_ + k2_ * (std::abs(rot1_) + std::abs(rot2_)));
-        rot2_std_  = std::sqrt(k1_ * std::abs(rot2_) + k2_ * trans_);
+        rot1_std_  = k1_ * std::abs(rot1_); // a non ROS2 example from Dr. Gaskell uses the sqrt of the value on the slides
+        trans_std_ = k2_ * std::abs(trans_);
+        rot2_std_  = k1_ * std::abs(rot2_);
     }
 
     prev_odom_ = odom;
@@ -61,21 +61,39 @@ geometry_msgs::msg::Pose ActionModel::propagateParticle(const geometry_msgs::msg
     //       double sample = dist(random_gen);
     //       where mean should be the odometry
     // Replace 0s with the correct expressions
+
+    geometry_msgs::msg::Pose new_pose = pose;
+    // The below is what we had the first time, commented out, replacing with what Dr. Gaskell had though it is equivalent as far as I can tell
     std::normal_distribution<double> rot1Gauss(0, rot1_std_);
     std::normal_distribution<double> rot2Gauss(0, rot2_std_);
     std::normal_distribution<double> transGauss(0, trans_std_);
 
-    double sampled_rot1  = rot1Gauss(random_gen);
-    double sampled_trans = transGauss(random_gen);
-    double sampled_rot2  = rot2Gauss(random_gen); 
+    double rot1_e  = rot1Gauss(random_gen);
+    double trans_e = transGauss(random_gen);
+    double rot2_e  = rot2Gauss(random_gen);
+
+    // std::cout << "Rot 1_std:" << rot1_std_ << std::endl;
+    // std::cout << "Rot 2_std:" << rot2_std_ << std::endl;
+    // std::cout << "Trans_std:" << trans_std_ << "\n" << std::endl;
+
+
+    double particle_yaw = yawFromQuaternion(pose.orientation);
 
     // TODO #4: Update particle position and orientation based on sampled motion
     // Replace 0s with the correct expressions
-    geometry_msgs::msg::Pose new_pose;
-    double particle_yaw = yawFromQuaternion(pose.orientation);
-    new_pose.position.x = pose.position.x + sampled_trans * std::cos(particle_yaw + sampled_rot1);
-    new_pose.position.y = pose.position.y + sampled_trans * std::sin(particle_yaw + sampled_rot1);
-    setOrientationFromYaw(new_pose, wrapToPi(particle_yaw + (rot1_ + rot2_) + sampled_rot1 + sampled_rot2));
+    // new_pose.position.x += trans_e + std::cos(particle_yaw + rot1_e);
+    // new_pose.position.y += trans_e + std::cos(particle_yaw + rot2_e);
+
+    // setOrientationFromYaw(new_pose, wrapToPi(particle_yaw + rot1_e + rot2_e));
+
+    new_pose.position.x = pose.position.x + (trans_ + trans_e) * cos(particle_yaw + rot1_ + rot1_e);
+    new_pose.position.y = pose.position.y + (trans_ + trans_e) * sin(particle_yaw + rot1_ + rot1_e);
+
+    // std::cout << "Old Pose - (X: " << pose.position.x << ", Y: " << pose.position.y << ")" << std::endl;
+    // std::cout << "New Pose - (X: " << new_pose.position.x << ", Y: " << new_pose.position.y << ")\n" << std::endl;
+
+    // theta_t = theta_t-1 + (alpha + (dtheta - alpha) + e1 + e2)
+    setOrientationFromYaw(new_pose, wrapToPi(particle_yaw + (rot1_ + rot2_) + rot1_e + rot2_e));
 
     return new_pose;
 }

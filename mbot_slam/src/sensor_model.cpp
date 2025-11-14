@@ -84,7 +84,8 @@ double SensorModel::likelihood(const geometry_msgs::msg::Pose&    pose,
         const double Z_HIT = 0.9;
         const double Z_RAND = 1 - Z_HIT;
         
-        const double p_hit = exp(-(distance_to_obstacle*distance_to_obstacle)/(2*(sigma_hit_*sigma_hit_)))/std::sqrt(2*M_PI*sigma_hit_);
+        const double p_hit = exp(-(distance_to_obstacle*distance_to_obstacle)/(2*(sigma_hit_*sigma_hit_)));
+        // const double p_hit = exp(-(distance_to_obstacle*distance_to_obstacle)/(2*(sigma_hit_*sigma_hit_)))/std::sqrt(2*M_PI*sigma_hit_);
         const double p = Z_HIT * p_hit + Z_RAND * p_uniform;
 
         log_sum += std::log(p);

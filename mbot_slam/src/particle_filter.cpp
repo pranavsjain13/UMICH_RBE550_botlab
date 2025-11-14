@@ -40,8 +40,13 @@ geometry_msgs::msg::Pose ParticleFilter::update(const nav_msgs::msg::Odometry&  
                                                 const ObstacleDistanceGrid&        dist_grid)
 {
     // TODO #1: Implement processOdometry - check action_model.cpp
+    // IMPLEMENTED
     bool moved = action_model_.processOdometry(odom);
+
+
+    // don't we want to avoid resampling if we haven't moved?(I added this line instead of the other)
     nav2_msgs::msg::ParticleCloud resampled_particles = systematicResample();
+    // nav2_msgs::msg::ParticleCloud resampled_particles = moved ? systematicResample() : particle_cloud_;
     nav2_msgs::msg::ParticleCloud prior = moved ? propagate(resampled_particles) : resampled_particles;
     particle_cloud_ = weightParticles(prior, scan, dist_grid);
     pose_estimate_ = computeBestEstimate(particle_cloud_);
