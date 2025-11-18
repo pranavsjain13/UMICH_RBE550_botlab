@@ -131,15 +131,15 @@ std::vector<std::pair<int, int>> AStarPlanner::reconstructPath(
     int goalY = goal_idx / width;
     std::pair<int, int> goalPair(goalX, goalY);
     path.insert(path.begin(), goalPair);
-    int lastIdx = came_from[goal_idx];
+    int lastIdx = came_from.at(goal_idx);
 
-    while(lastIdx != came_from[lastIdx])
+    while(lastIdx != came_from.at(lastIdx))
     {
-        lastX = lastIdx % width;
-        lastY = lastIdx / width;
+        int lastX = lastIdx % width;
+        int lastY = lastIdx / width;
         std::pair<int, int> lastPair(lastX, lastY);
         path.insert(path.begin(), lastPair);
-        lastIdx = came_from[lastIdx];
+        int lastIdx = came_from.at(lastIdx);
     }
   
     return path;
