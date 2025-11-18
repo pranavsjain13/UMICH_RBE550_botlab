@@ -58,6 +58,20 @@ bool AStarPlanner::planPath(const ObstacleDistanceGrid& dist_grid,
 
                 // TODO #3: add pose.theta here
                 //       how would you decide the pose's heading?
+                if(i < path_indices.size()-1)
+                {
+                    const auto& [x_next_idx, y_next_idx] = path_indices[i];
+                    double x_next = x_next_idx * dist_grid.getResolution() + dist_grid.getOrigin().position.x;
+                    double y_next = y_next_idx * dist_grid.getResolution() + dist_grid.getOrigin().position.y;
+
+                    double yaw = atan2(y_next - pose.y, x_next - pose.x);
+                    pose.theta = yaw;
+                }
+                else
+                {
+                    pose.theta = 0;
+                }
+
 
                 raw_path.poses.push_back(pose);
             }
@@ -112,6 +126,15 @@ std::vector<std::pair<int, int>> AStarPlanner::reconstructPath(
 
     std::vector<std::pair<int, int>> path;
     // TODO #2: construct the raw path here
+
+    int lastIdx = came_from[goal_idx];
+    std::pair<int, int> goalPair(goal_idx)
+
+    while(lastIdx != start_idx)
+    {
+
+    }
+
   
     return path;
 }
