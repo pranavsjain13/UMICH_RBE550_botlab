@@ -79,7 +79,28 @@ bool AStarPlanner::planPath(const ObstacleDistanceGrid& dist_grid,
             //       also need g-cost and h-cost
             //       utilize heuristic(), this is the h-cost
             //       when calculate g-cost, also consider where are the places
-            //       we don't want the robot to go.
+            //       we don't want the robot to go. 
+            if (occupancy >= 50) continue;
+
+            float move_cost = 0;
+            if ((dx[i] == 0) || (dy[i] == 0)) move_cost = 1.0f;
+            else move_cost = 1.41421356237;
+
+            float penalty = 10.0f * (1/(obs_dist + 10e-6));
+
+            float new_cost = cost_so_far[curr_idx] + move_cost + penalty;
+            if (new_cost < cost_so_far[neighbor_idx]) {
+                cost_so_far[neighbor_idx] = new_cost;
+                came_from[neighbor_idx] = curr_idx;
+
+                float h = heuristic(nx, ny, goal_x, goal_y);
+                AStarNode newNode;
+                newNode.x = nx;
+                newNode.y = ny; 
+                newNode.cost = new_cost;
+                newNode.priority = h + new_cost;
+                open.push(newNode);
+            }
         }
     }
 
@@ -91,7 +112,7 @@ std::vector<std::pair<int, int>> AStarPlanner::reconstructPath(
 
     std::vector<std::pair<int, int>> path;
     // TODO #2: construct the raw path here
-
+  
     return path;
 }
 
