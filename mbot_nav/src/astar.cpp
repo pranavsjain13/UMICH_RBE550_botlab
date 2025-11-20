@@ -60,7 +60,7 @@ bool AStarPlanner::planPath(const ObstacleDistanceGrid& dist_grid,
                 //       how would you decide the pose's heading?
                 if(i < path_indices.size()-1)
                 {
-                    const auto& [x_next_idx, y_next_idx] = path_indices[i];
+                    const auto& [x_next_idx, y_next_idx] = path_indices[i + 1];
                     double x_next = x_next_idx * dist_grid.getResolution() + dist_grid.getOrigin().position.x;
                     double y_next = y_next_idx * dist_grid.getResolution() + dist_grid.getOrigin().position.y;
 
@@ -69,7 +69,7 @@ bool AStarPlanner::planPath(const ObstacleDistanceGrid& dist_grid,
                 }
                 else
                 {
-                    pose.theta = 0;
+                    pose.theta = goal.theta;
                 }
 
 
@@ -100,10 +100,10 @@ bool AStarPlanner::planPath(const ObstacleDistanceGrid& dist_grid,
             if ((dx[i] == 0) || (dy[i] == 0)) move_cost = 1.0f;
             else move_cost = 1.41421356237;
 
-            float penalty = 10.0f * (1/(obs_dist + 10e-6));
+            // float penalty = 10.0f * (1/(obs_dist + 10e-6));
 
-            float new_cost = cost_so_far[curr_idx] + move_cost + penalty;
-            if (new_cost < cost_so_far[neighbor_idx]) {
+            float new_cost = cost_so_far[curr_idx] + move_cost;// + penalty;
+            if (!cost_so_far.count(neighbor_idx) || new_cost < cost_so_far[neighbor_idx]) {
                 cost_so_far[neighbor_idx] = new_cost;
                 came_from[neighbor_idx] = curr_idx;
 
@@ -139,7 +139,7 @@ std::vector<std::pair<int, int>> AStarPlanner::reconstructPath(
         int lastY = lastIdx / width;
         std::pair<int, int> lastPair(lastX, lastY);
         path.insert(path.begin(), lastPair);
-        int lastIdx = came_from.at(lastIdx);
+        lastIdx = came_from.at(lastIdx);
     }
   
     return path;
@@ -177,6 +177,18 @@ mbot_nav::msg::Pose2DArray AStarPlanner::smoothPath(
     // Hint: say if you have 100 waypoints and they are in tiny step, 
     // maybe we can downsize them by removing midpoints
     // utilize the function isLineFree()
+    size_t anchor = 0;
+    for (size_t i = 2; i < raw_path.poses.size(); ++i) 
+    {
+        auto& pose1 = raw_path.poses[anchor];
+        auto& pose2 = raw_path.poses[i];
+
+        if (!isLineFree(dist_grid, pose1.x, pose1.y, pose2.x, pose2.y)) {
+            pruned.poses.push_back(raw_path.poses[i - 1]);
+            anchor = i - 1;
+        }
+    }
+    pruned.poses.push_back(raw_path.poses.back());
 
     return pruned;
 }
