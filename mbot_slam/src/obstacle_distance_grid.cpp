@@ -3,7 +3,7 @@
 #include <cmath>
 
 ObstacleDistanceGrid::ObstacleDistanceGrid()
-: width_(0), height_(0), resolution_(0.05f)
+: width_(0), height_(0), resolution_(0.025f)
 {}
 
 void ObstacleDistanceGrid::computeDistFromMap(const nav_msgs::msg::OccupancyGrid &map)
