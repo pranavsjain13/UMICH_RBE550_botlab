@@ -85,7 +85,7 @@ private:
 
     bool have_map_{false};
     bool have_initial_pose_{false};
-    bool publish_map_odom_{false};
+    bool publish_map_odom_{true};
 
     // Map callback
     void mapCallback(const nav_msgs::msg::OccupancyGrid::SharedPtr msg)

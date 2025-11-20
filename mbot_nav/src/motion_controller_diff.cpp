@@ -13,6 +13,10 @@
 #include "mbot_nav/msg/pose2_d_array.hpp"
 #include <rclcpp/qos.hpp>
 
+#define INFO(...) RCLCPP_INFO(get_logger(), __VA_ARGS__)
+#define WARN(...) RCLCPP_WARN(get_logger(), __VA_ARGS__)
+#define FATAL(...) RCLCPP_FATAL(get_logger(), __VA_ARGS__)
+
 using std::placeholders::_1;
 using namespace std::chrono_literals;
 
@@ -68,6 +72,15 @@ private:
     double ang_error_sum_ = 0.0;
     double ang_error_last_ = 0.0;
 
+    // Low-Pass Filtering
+    double lin_filtered_ = 0.0;
+    double  ang_filtered_ = 0.0;
+    // double lin_tau_ = 0.2;
+    // double ang_tau_ = 0.1;
+    double lin_tau_ = 0.15;
+    double ang_tau_ = 0.15;
+    double dt_ = 0.05; 
+
     void odom_callback(const nav_msgs::msg::Odometry::SharedPtr msg) {
         current_x_ = msg->pose.pose.position.x;
         current_y_ = msg->pose.pose.position.y;
@@ -98,6 +111,13 @@ private:
             RCLCPP_INFO(this->get_logger(), "Starting goal: (%.2f, %.2f, %.2f)", goal_x_, goal_y_, goal_theta_);
         }
     }
+
+    double low_pass_filter(double input, double &prev_output, double tau, double dt) {
+        double alpha = dt / (tau + dt);
+        double output = alpha * input + (1.0 - alpha) * prev_output;
+        prev_output = output;
+        return output;
+    }
         
     void timer_callback() {
         if (!goal_received_) return;
@@ -120,21 +140,28 @@ private:
 
         // PID gains
         // TODO #4: Tune these gains for better performance
-        double Kp_lin = 1.0, Ki_lin = 0.0, Kd_lin = 0.0;
-        double Kp_ang = 1.0, Ki_ang = 0.0, Kd_ang = 0.0;
-        double dt = 0.1;
-        double dist_thresh = 0.05;
-        double angle_thresh = 0.1;
+        double Kp_lin = 0.25;
+        double Kd_lin = 0.1;
+        double Kp_ang = 0.5;
+        double Kd_ang = 0.1; 
+        double dist_thresh = 0.04;
+        double angle_thresh = 0.05;
 
         geometry_msgs::msg::Twist cmd;
+
+        // INFO("Odometry Pose - (X, Y, w): (%f, %f, %f)", current_x_, current_y_, current_theta_);
 
         // STATE 1: Rotate towards goal
         if (distance > dist_thresh && std::fabs(angle_error) > angle_thresh) {
             // TODO #1: Implement the rotation state
+            cmd.linear.x = 0.0;
+            cmd.angular.z = (Kp_ang * angle_error) +  (Kd_ang * angle_error/dt_);
         }
         // STATE 2: Translate to goal
         else if (distance > dist_thresh) {
             // TODO #2: Implement the translation state
+            cmd.linear.x = Kp_lin * distance + Kd_lin * (distance/dt_);
+            cmd.angular.z = (Kp_lin * angle_error) +  (Kd_lin * angle_error/dt_);
         }
         // STATE 3: Rotate to final orientation
         else {
@@ -143,11 +170,10 @@ private:
 
             if (std::fabs(angle_error) > angle_thresh) {
                 // TODO #3: Implement the final orientation state
+                cmd.linear.x = 0.0;
+                cmd.angular.z = (Kp_ang * angle_error) +  (Kd_ang * angle_error/dt_);
 
             } else {
-                // Goal complete
-                cmd.linear.x = 0.0;
-                cmd.angular.z = 0.0;
 
                 RCLCPP_INFO(this->get_logger(), "Goal reached.");
 
@@ -161,13 +187,30 @@ private:
                     RCLCPP_INFO(this->get_logger(), "Next goal: (%.2f, %.2f, %.2f)", goal_x_, goal_y_, goal_theta_);
                 } else {
                     goal_received_ = false;
+
+                    // Goal complete
+                    cmd.linear.x = 0.0;
+                    cmd.angular.z = 0.0;
+
                 }
             }
+
+            // cmd.linear.x = rc_filter_march(&linLowPass_, cmd.linear.x);
+            // cmd.angular.z = rc_filter_march(&angLowPass_, cmd.angular.z);
+
         }
 
         // Safety limits
-        cmd.linear.x = std::clamp(cmd.linear.x, -0.3, 0.3);
-        cmd.angular.z = std::clamp(cmd.angular.z, -1.0, 1.0);
+        // cmd.linear.x = std::clamp(cmd.linear.x, -0.3, 0.3);
+        // cmd.angular.z = std::clamp(cmd.angular.z, -1.0, 1.0);
+        cmd.linear.x = std::clamp(cmd.linear.x, -0.2, 0.2);
+        cmd.angular.z = std::clamp(cmd.angular.z, -3.14/4, 3.14/4);
+        // cmd.linear.x = std::clamp(cmd.linear.x, -0.6, 0.6);
+        // cmd.angular.z = std::clamp(cmd.angular.z, -3.14/1, 3.14/1);
+
+        cmd.linear.x = low_pass_filter(cmd.linear.x, lin_filtered_, lin_tau_, dt_);
+        cmd.angular.z = low_pass_filter(cmd.angular.z, ang_filtered_, ang_tau_, dt_);
+
         cmd_vel_publisher_->publish(cmd);
 
         // Log
