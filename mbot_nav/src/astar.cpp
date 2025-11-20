@@ -58,6 +58,20 @@ bool AStarPlanner::planPath(const ObstacleDistanceGrid& dist_grid,
 
                 // TODO #3: add pose.theta here
                 //       how would you decide the pose's heading?
+                if(i < path_indices.size()-1)
+                {
+                    const auto& [x_next_idx, y_next_idx] = path_indices[i + 1];
+                    double x_next = x_next_idx * dist_grid.getResolution() + dist_grid.getOrigin().position.x;
+                    double y_next = y_next_idx * dist_grid.getResolution() + dist_grid.getOrigin().position.y;
+
+                    double yaw = atan2(y_next - pose.y, x_next - pose.x);
+                    pose.theta = yaw;
+                }
+                else
+                {
+                    pose.theta = goal.theta;
+                }
+
 
                 raw_path.poses.push_back(pose);
             }
@@ -79,7 +93,28 @@ bool AStarPlanner::planPath(const ObstacleDistanceGrid& dist_grid,
             //       also need g-cost and h-cost
             //       utilize heuristic(), this is the h-cost
             //       when calculate g-cost, also consider where are the places
-            //       we don't want the robot to go.
+            //       we don't want the robot to go. 
+            if (occupancy >= 50) continue;
+
+            float move_cost = 0;
+            if ((dx[i] == 0) || (dy[i] == 0)) move_cost = 1.0f;
+            else move_cost = 1.41421356237;
+
+            float penalty = 10.0f * (1/(obs_dist + 10e-6));
+
+            float new_cost = cost_so_far[curr_idx] + move_cost + penalty;
+            if (!cost_so_far.count(neighbor_idx) || new_cost < cost_so_far[neighbor_idx]) {
+                cost_so_far[neighbor_idx] = new_cost;
+                came_from[neighbor_idx] = curr_idx;
+
+                float h = heuristic(nx, ny, goal_x, goal_y);
+                AStarNode newNode;
+                newNode.x = nx;
+                newNode.y = ny; 
+                newNode.cost = new_cost;
+                newNode.priority = h + new_cost;
+                open.push(newNode);
+            }
         }
     }
 
@@ -92,6 +127,21 @@ std::vector<std::pair<int, int>> AStarPlanner::reconstructPath(
     std::vector<std::pair<int, int>> path;
     // TODO #2: construct the raw path here
 
+    int goalX = goal_idx % width;
+    int goalY = goal_idx / width;
+    std::pair<int, int> goalPair(goalX, goalY);
+    path.insert(path.begin(), goalPair);
+    int lastIdx = came_from.at(goal_idx);
+
+    while(lastIdx != came_from.at(lastIdx))
+    {
+        int lastX = lastIdx % width;
+        int lastY = lastIdx / width;
+        std::pair<int, int> lastPair(lastX, lastY);
+        path.insert(path.begin(), lastPair);
+        lastIdx = came_from.at(lastIdx);
+    }
+  
     return path;
 }
 
@@ -127,6 +177,18 @@ mbot_nav::msg::Pose2DArray AStarPlanner::smoothPath(
     // Hint: say if you have 100 waypoints and they are in tiny step, 
     // maybe we can downsize them by removing midpoints
     // utilize the function isLineFree()
+    size_t anchor = 0;
+    for (size_t i = 2; i < raw_path.poses.size(); ++i) 
+    {
+        auto& pose1 = raw_path.poses[anchor];
+        auto& pose2 = raw_path.poses[i];
+
+        if (!isLineFree(dist_grid, pose1.x, pose1.y, pose2.x, pose2.y)) {
+            pruned.poses.push_back(raw_path.poses[i - 1]);
+            anchor = i - 1;
+        }
+    }
+    pruned.poses.push_back(raw_path.poses.back());
 
     return pruned;
 }

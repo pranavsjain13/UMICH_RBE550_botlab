@@ -98,6 +98,14 @@ std::vector<geometry_msgs::msg::Point> FrontierExplorer::detectFrontiers(
     // TODO #1: find all the frontier_points
     //  utilize the function isFrontierCell to check if cell is a frontier
     //  utilize the function gridToWorld to convert grid coordinates to world
+    for (int x = 0; x < width; x++) {
+        for (int y = 0; y < height; y++) {
+            if (isFrontierCell(x, y, dist_grid)) {
+                geometry_msgs::msg::Point p = gridToWorld(x, y, dist_grid);
+                frontier_points.push_back(p);
+            }
+        }
+    }
     return frontier_points;
 }
 
@@ -126,6 +134,19 @@ bool FrontierExplorer::isFrontierCell(int x, int y, const ObstacleDistanceGrid &
     }
 
     // TODO #2: what else to define a frontier cell?
+    const int dx[8] = {1, -1, 0, 0,  1,  1, -1, -1};
+    const int dy[8] = {0, 0, 1, -1,  1, -1,  1, -1};
+
+    for (int i = 0; i < 8; i++) {
+        int nx = x + dx[i];
+        int ny = y + dy[i];
+        if (!dist_grid.isCellInGrid(nx, ny)) continue;
+        int occ = dist_grid.getOccupancy(nx, ny);
+        if (occ == -1) {
+            return true;
+        }
+    }
+
     return false;
 }
 
