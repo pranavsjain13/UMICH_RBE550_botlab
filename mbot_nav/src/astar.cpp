@@ -100,9 +100,9 @@ bool AStarPlanner::planPath(const ObstacleDistanceGrid& dist_grid,
             if ((dx[i] == 0) || (dy[i] == 0)) move_cost = 1.0f;
             else move_cost = 1.41421356237;
 
-            // float penalty = 10.0f * (1/(obs_dist + 10e-6));
+            float penalty = 10.0f * (1/(obs_dist + 10e-6));
 
-            float new_cost = cost_so_far[curr_idx] + move_cost;// + penalty;
+            float new_cost = cost_so_far[curr_idx] + move_cost + penalty;
             if (!cost_so_far.count(neighbor_idx) || new_cost < cost_so_far[neighbor_idx]) {
                 cost_so_far[neighbor_idx] = new_cost;
                 came_from[neighbor_idx] = curr_idx;
