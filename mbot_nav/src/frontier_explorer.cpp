@@ -118,6 +118,42 @@ std::vector<geometry_msgs::msg::Point> FrontierExplorer::clusterFrontiers(
     //  Hint: when frontiers are all clustered together,
     //  we can calculate a centroid within a distance
     //  utilize the parameters in the header file => frontier_cluster_distance
+    if (frontiers.empty()) return clustered;
+
+    const double cluster_dist = frontier_cluster_distance;
+
+    std::vector<bool> used(frontiers.size(), false);
+    for (size_t i = 0; i < frontiers.size(); i++) {
+        if (used[i]) continue;
+
+        double sum_x = 0.0;
+        double sum_y = 0.0;
+        double count = 0.0;
+
+        for (size_t j = i; j < frontiers.size(); j++) {
+            if (used[j]) continue;
+            double dx = frontiers[j].x - frontiers[i].x;
+            double dy = frontiers[j].y - frontiers[i].y;
+            double d = std::hypot(dx, dy);
+            if (d <= cluster_dist) {
+                used[j] = true;
+                sum_x += frontiers[j].x;
+                sum_y += frontiers[j].y;
+                count++;
+            }
+        }
+
+        if (count == 0) {
+            clustered.push_back(frontiers[i]);
+        } else {
+            geometry_msgs::msg::Point centroid;
+            centroid.x = sum_x / count;
+            centroid.y = sum_y / count;
+            centroid.z = 0.0;
+            clustered.push_back(centroid);
+        }
+    }
+
     return clustered;
 }
 

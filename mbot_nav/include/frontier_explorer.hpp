@@ -20,10 +20,10 @@ public:
         const ObstacleDistanceGrid &dist_grid);
 
     // Minimum distance (meters) to consider a frontier
-    double min_frontier_distance = 0.1;
+    double min_frontier_distance = 0.01;
 
     // Clearance (meters) required around goal positions from obstacles
-    double goal_clearance = 0.1;
+    double goal_clearance = 0.01;
 
     // Distance (meters) for clustering nearby frontiers
     double frontier_cluster_distance = 0.15;
