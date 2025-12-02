@@ -10,6 +10,7 @@
 #include "geometry_msgs/msg/twist.hpp"
 #include "geometry_msgs/msg/pose2_d.hpp"
 #include "mbot_nav/msg/pose2_d_array.hpp"
+#include "nav_msgs/msg/odometry.hpp"
 #include <rclcpp/qos.hpp>
 #include <tf2_ros/buffer.h>
 #include <tf2_ros/transform_listener.h>
@@ -86,17 +87,6 @@ private:
     double ang_tau_ = 0.15;
     double dt_ = 0.05; 
 
-    void odom_callback(const nav_msgs::msg::Odometry::SharedPtr msg) {
-        current_x_ = msg->pose.pose.position.x;
-        current_y_ = msg->pose.pose.position.y;
-
-        double siny_cosp = 2 * (msg->pose.pose.orientation.w * msg->pose.pose.orientation.z +
-                                msg->pose.pose.orientation.x * msg->pose.pose.orientation.y);
-        double cosy_cosp = 1 - 2 * (msg->pose.pose.orientation.y * msg->pose.pose.orientation.y +
-                                    msg->pose.pose.orientation.z * msg->pose.pose.orientation.z);
-        current_theta_ = std::atan2(siny_cosp, cosy_cosp);
-    }
-
     void goal_callback(const mbot_nav::msg::Pose2DArray::SharedPtr msg) {
         // Clear old goals and fill queue with new ones
         goal_queue_.clear();
@@ -115,6 +105,17 @@ private:
             goal_received_ = true;
             RCLCPP_INFO(this->get_logger(), "Starting goal: (%.2f, %.2f, %.2f)", goal_x_, goal_y_, goal_theta_);
         }
+    }
+
+        void odom_callback(const nav_msgs::msg::Odometry::SharedPtr msg) {
+        current_x_ = msg->pose.pose.position.x;
+        current_y_ = msg->pose.pose.position.y;
+
+        double siny_cosp = 2 * (msg->pose.pose.orientation.w * msg->pose.pose.orientation.z +
+                                msg->pose.pose.orientation.x * msg->pose.pose.orientation.y);
+        double cosy_cosp = 1 - 2 * (msg->pose.pose.orientation.y * msg->pose.pose.orientation.y +
+                                    msg->pose.pose.orientation.z * msg->pose.pose.orientation.z);
+        current_theta_ = std::atan2(siny_cosp, cosy_cosp);
     }
 
     double low_pass_filter(double input, double &prev_output, double tau, double dt) {
