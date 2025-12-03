@@ -26,7 +26,8 @@ public:
     double goal_clearance = 0.01;
 
     // Distance (meters) for clustering nearby frontiers
-    double frontier_cluster_distance = 0.15;
+    // double frontier_cluster_distance = 0.15;
+    double frontier_cluster_distance = 0.001;
 
 private:
     // Detects frontier cells and returns their world coordinates

@@ -3,6 +3,10 @@
 #include <limits>
 #include "rclcpp/rclcpp.hpp"
 
+#define INFO(...) RCLCPP_INFO(rclcpp::get_logger("frontier_explorer"), __VA_ARGS__)
+#define WARN(...) RCLCPP_WARN(rclcpp::get_logger("frontier_explorer"), __VA_ARGS__)
+#define FATAL(...) RCLCPP_FATAL(rclcpp::get_logger("frontier_explorer"), __VA_ARGS__)
+
 namespace mbot_nav
 {
 
@@ -106,6 +110,9 @@ std::vector<geometry_msgs::msg::Point> FrontierExplorer::detectFrontiers(
             }
         }
     }
+
+    INFO("Detected %zu raw frontiers!", frontier_points.size());
+
     return frontier_points;
 }
 
@@ -118,8 +125,9 @@ std::vector<geometry_msgs::msg::Point> FrontierExplorer::clusterFrontiers(
     //  Hint: when frontiers are all clustered together,
     //  we can calculate a centroid within a distance
     //  utilize the parameters in the header file => frontier_cluster_distance
+    INFO("Sanity check!");
     if (frontiers.empty()) return clustered;
-
+    INFO("Sanity check 2!");
     const double cluster_dist = frontier_cluster_distance;
 
     std::vector<bool> used(frontiers.size(), false);
@@ -154,6 +162,7 @@ std::vector<geometry_msgs::msg::Point> FrontierExplorer::clusterFrontiers(
         }
     }
 
+    INFO("Number of frontier points: %zu", clustered.size());
     return clustered;
 }
 
@@ -165,7 +174,7 @@ bool FrontierExplorer::isFrontierCell(int x, int y, const ObstacleDistanceGrid &
     }
 
     // Must be a free cell (occupancy = 0)
-    if (dist_grid.getOccupancy(x, y) != 0) {
+    if (dist_grid.getOccupancy(x, y) > 50) {
         return false;
     }
 
