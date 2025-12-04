@@ -10,6 +10,14 @@
 namespace mbot_nav
 {
 
+struct PairHash 
+{
+    std::size_t operator()(const std::pair<int,int>& p) const noexcept {
+        // Good hash combination
+        return std::hash<int>()(p.first) ^ (std::hash<int>()(p.second) << 1);
+    }
+};
+
 class FrontierExplorer
 {
 public:
@@ -26,8 +34,8 @@ public:
     double goal_clearance = 0.01;
 
     // Distance (meters) for clustering nearby frontiers
-    // double frontier_cluster_distance = 0.15;
-    double frontier_cluster_distance = 0.001;
+    double frontier_cluster_distance = 0.15;
+    // double frontier_cluster_distance = 0.001;
 
 private:
     // Detects frontier cells and returns their world coordinates
@@ -37,13 +45,19 @@ private:
 
     // Clusters frontier points by distance threshold, returns centroids
     std::vector<geometry_msgs::msg::Point> clusterFrontiers(
-        const std::vector<geometry_msgs::msg::Point> &frontiers);
+    const std::vector<geometry_msgs::msg::Point> &frontiers,
+    const ObstacleDistanceGrid &dist_grid);
 
     bool isFrontierCell(int x, int y, const ObstacleDistanceGrid &dist_grid);
 
     geometry_msgs::msg::Point gridToWorld(
         int x, int y,
         const ObstacleDistanceGrid &dist_grid);
+
+    geometry_msgs::msg::Point worldToGrid(geometry_msgs::msg::Point pt,
+    const ObstacleDistanceGrid &dist_grid);
+
+    std::vector<geometry_msgs::msg::Point> findCluster(geometry_msgs::msg::Point p, const ObstacleDistanceGrid grid);
 };
 
 } // namespace mbot_nav
