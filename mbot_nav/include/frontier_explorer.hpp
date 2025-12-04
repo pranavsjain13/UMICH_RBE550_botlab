@@ -6,6 +6,7 @@
 #include <geometry_msgs/msg/point.hpp>
 #include <geometry_msgs/msg/pose2_d.hpp>
 #include "obstacle_distance_grid.hpp"
+#include <unordered_set>
 
 namespace mbot_nav
 {
@@ -57,7 +58,8 @@ private:
     geometry_msgs::msg::Point worldToGrid(geometry_msgs::msg::Point pt,
     const ObstacleDistanceGrid &dist_grid);
 
-    std::vector<geometry_msgs::msg::Point> findCluster(geometry_msgs::msg::Point p, const ObstacleDistanceGrid grid);
+    std::vector<geometry_msgs::msg::Point> findCluster(std::pair<int, int> p, const ObstacleDistanceGrid grid, 
+        std::unordered_set<std::pair<int, int>, PairHash> &remaining);
 };
 
 } // namespace mbot_nav

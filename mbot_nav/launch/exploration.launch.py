@@ -51,6 +51,6 @@ def generate_launch_description():
         ),
         odom_node,
         slam_node,
-        # moton_controller,
+        moton_controller,
         exploration_node
     ])

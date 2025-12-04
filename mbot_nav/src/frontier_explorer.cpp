@@ -52,6 +52,8 @@ std::optional<geometry_msgs::msg::Pose2D> FrontierExplorer::selectGoal(
 
     auto clustered = clusterFrontiers(clearance_filtered, dist_grid);
 
+    INFO("%zu clusters!", clustered.size());
+
     // Pick the closest frontier cluster
     double closest_distance = std::numeric_limits<double>::max();
     geometry_msgs::msg::Point best_frontier;
@@ -124,105 +126,76 @@ std::vector<geometry_msgs::msg::Point> FrontierExplorer::clusterFrontiers(
     const ObstacleDistanceGrid &dist_grid)
 {
 
+    INFO("Started!");
     std::vector<geometry_msgs::msg::Point> frontierGrid;
+    std::unordered_set<std::pair<int, int>, PairHash> remaining; 
 
     for(geometry_msgs::msg::Point p : frontiers)
     {
-        frontierGrid.push_back(worldToGrid(p, dist_grid));
+            geometry_msgs::msg::Point gridPoint = worldToGrid(p, dist_grid);
+            std::pair<int, int> frontierPair;
+            frontierPair.first = gridPoint.x;
+            frontierPair.second = gridPoint.y;
+            remaining.insert(frontierPair);
     }
 
-    std::vector<geometry_msgs::msg::Point> unclustered = frontierGrid;
-    std::vector<geometry_msgs::msg::Point> clustered;
+    std::vector<std::vector<geometry_msgs::msg::Point>> clusters;
+    std::vector<geometry_msgs::msg::Point> clusterCenters; 
 
-    while(unclustered.size() > 0)
+    // Find clusters
+    INFO("Starting with: %zu", remaining.size());
+
+    while(remaining.size() > 0)
     {
-        geometry_msgs::msg::Point p = unclustered.front();
-        std::vector<geometry_msgs::msg::Point> cluster = findCluster(p, dist_grid);
-        for(size_t i = 0; i < cluster.size(); i++)
-        {
-            unclustered.erase(find(unclustered.begin(), unclustered.end(), cluster[i]));
-            if (cluster.size() == 0) {
-                clustered.push_back(gridToWorld(p.x, p.y, dist_grid));
-            } else {
-                double sum_x = 0.0;
-                double sum_y = 0.0;
-                for(size_t j = 0; j < cluster.size(); j++)
-                {
-                    geometry_msgs::msg::Point centroid_j = gridToWorld(cluster[j].x, cluster[j].y, dist_grid);
-                    sum_x += centroid_j.x;
-                    sum_y += centroid_j.y;
-                }
-                geometry_msgs::msg::Point centroid;
-                centroid.x = sum_x / cluster.size();
-                centroid.y = sum_y / cluster.size();
-                centroid.z = 0.0;
-                
-                clustered.push_back(centroid);
-            }
-        }
-
+        std::pair<int, int> p = *remaining.begin();
+        INFO("Building Cluster");
+        std::vector<geometry_msgs::msg::Point> cluster = findCluster(p, dist_grid, remaining);
+        clusters.push_back(cluster);
+        INFO("Cluster Built");
+        INFO("Remaining: %zu", remaining.size());
     }
 
-    return clustered;
+    // Calculate cluster centroids
+    for(auto& cluster : clusters)
+    {
 
+        if(cluster.size() < 2)
+        {
+            clusterCenters.push_back(gridToWorld(cluster[0].x, cluster[0].y, dist_grid));
+        }
+        else
+        {
+            double sum_x = 0.0;
+            double sum_y = 0.0;
+            for(size_t j = 0; j < cluster.size(); j++)
+            {
+                geometry_msgs::msg::Point centroid_j = gridToWorld(cluster[j].x, cluster[j].y, dist_grid);
+                sum_x += centroid_j.x;
+                sum_y += centroid_j.y;
+            }
+            geometry_msgs::msg::Point centroid;
+            centroid.x = sum_x / cluster.size();
+            centroid.y = sum_y / cluster.size();
+            centroid.z = 0.0;
+            
+            clusterCenters.push_back(centroid);
+        }
+    }
 
+    INFO("Finished!");
 
-    // // TODO #3: cluster the frontiers nearby
-    // //  Hint: when frontiers are all clustered together,
-    // //  we can calculate a centroid within a distance
-    // //  utilize the parameters in the header file => frontier_cluster_distance
-    // INFO("Sanity check!");
-    // if (frontiers.empty()) return clustered;
-    // INFO("Sanity check 2!");
-    // const double cluster_dist = frontier_cluster_distance;
-
-    // std::vector<bool> used(frontiers.size(), false);
-    // for (size_t i = 0; i < frontiers.size(); i++) {
-    //     if (used[i]) continue;
-
-    //     double sum_x = 0.0;
-    //     double sum_y = 0.0;
-    //     double count = 0.0;
-
-    //     for (size_t j = i; j < frontiers.size(); j++) {
-    //         if (used[j]) continue;
-    //         double dx = frontiers[j].x - frontiers[i].x;
-    //         double dy = frontiers[j].y - frontiers[i].y;
-    //         double d = std::hypot(dx, dy);
-    //         if (d <= cluster_dist) {
-    //             used[j] = true;
-    //             sum_x += frontiers[j].x;
-    //             sum_y += frontiers[j].y;
-    //             count++;
-    //         }
-    //     }
-
-    //     if (count == 0) {
-    //         clustered.push_back(frontiers[i]);
-    //     } else {
-    //         geometry_msgs::msg::Point centroid;
-    //         centroid.x = sum_x / count;
-    //         centroid.y = sum_y / count;
-    //         centroid.z = 0.0;
-    //         clustered.push_back(centroid);
-    //     }
-    // }
-
-    // INFO("Number of frontier points: %zu", clustered.size());
-    // return clustered;
+    return clusterCenters;
 }
 
-std::vector<geometry_msgs::msg::Point> FrontierExplorer::findCluster(geometry_msgs::msg::Point p, const ObstacleDistanceGrid grid)
+std::vector<geometry_msgs::msg::Point> FrontierExplorer::findCluster(std::pair<int, int> p, const ObstacleDistanceGrid grid, std::unordered_set<std::pair<int, int>, PairHash> &remaining)
 {
     std::unordered_set<std::pair<int, int>, PairHash> visited; 
     std::queue<std::pair<int, int>> queue;
     std::vector<geometry_msgs::msg::Point> cluster;
 
-    std::pair<int, int> firstPoint;
-    firstPoint.first = p.x;
-    firstPoint.second = p.y;
-
-    queue.push(firstPoint);
+    queue.push(p);
+    visited.insert(p);
+    remaining.erase(p);
 
     const int dx[8] = {1, -1, 0, 0,  1,  1, -1, -1};
     const int dy[8] = {0, 0, 1, -1,  1, -1,  1, -1};
@@ -230,9 +203,11 @@ std::vector<geometry_msgs::msg::Point> FrontierExplorer::findCluster(geometry_ms
     // As long as there is more to search
     while(queue.size() > 0)
     {
+
         // Grab next point and mark as visited
         std::pair<int, int> currPoint = queue.front();
         queue.pop();
+
         visited.insert(currPoint);
 
         // Loop through its neighbors
@@ -246,9 +221,11 @@ std::vector<geometry_msgs::msg::Point> FrontierExplorer::findCluster(geometry_ms
             neighPoint.second = ny;
             
             // If a neighbor is a frontier point and hasn't been visited, add it to the queue
-            if(isFrontierCell(nx, ny, grid) && visited.find(neighPoint) == visited.end())
+            if(isFrontierCell(nx, ny, grid) && (visited.find(neighPoint) == visited.end()))
             {
                 queue.push(neighPoint);
+                visited.insert(neighPoint);
+                remaining.erase(neighPoint);
             }
         }
     }
@@ -274,15 +251,20 @@ bool FrontierExplorer::isFrontierCell(int x, int y, const ObstacleDistanceGrid &
     }
 
     // Must be a free cell (occupancy = 0)
-    if (dist_grid.getOccupancy(x, y) > 50) {
+
+    int occ = dist_grid.getOccupancy(x, y);
+
+    if (occ == -1 || occ > 50) {
         return false;
     }
 
     // TODO #2: what else to define a frontier cell?
-    const int dx[8] = {1, -1, 0, 0,  1,  1, -1, -1};
-    const int dy[8] = {0, 0, 1, -1,  1, -1,  1, -1};
+    // const int dx[8] = {1, -1, 0, 0,  1,  1, -1, -1};
+    // const int dy[8] = {0, 0, 1, -1,  1, -1,  1, -1};
+    const int dx[4] = {1, -1, 0, 0};
+    const int dy[4] = {0, 0, 1, -1};
 
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < 4; i++) {
         int nx = x + dx[i];
         int ny = y + dy[i];
         if (!dist_grid.isCellInGrid(nx, ny)) continue;
