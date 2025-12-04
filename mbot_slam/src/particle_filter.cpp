@@ -154,14 +154,26 @@ geometry_msgs::msg::Pose ParticleFilter::computeBestEstimate(const nav2_msgs::ms
 
     geometry_msgs::msg::Pose est;
 
+    double maxWeight = 0;
+    for(auto& p : cloud.particles)
+    {
+        if(p.weight > maxWeight)
+        {
+            maxWeight = p.weight;
+        }
+    }
+
     double weightSum = 0;
     for(auto& p : cloud.particles)
     {
-        x += p.weight * p.pose.position.x;
-        y += p.weight * p.pose.position.y;
-        sin_sum += p.weight * sin(yawFromQuaternion(p.pose.orientation));
-        cos_sum += p.weight * cos(yawFromQuaternion(p.pose.orientation));
-        weightSum += p.weight;
+        if(p.weight >= 0.9 * maxWeight)
+        {
+            x += p.weight * p.pose.position.x;
+            y += p.weight * p.pose.position.y;
+            sin_sum += p.weight * sin(yawFromQuaternion(p.pose.orientation));
+            cos_sum += p.weight * cos(yawFromQuaternion(p.pose.orientation));
+            weightSum += p.weight;
+        }
     }
     
     est.position.x = x;

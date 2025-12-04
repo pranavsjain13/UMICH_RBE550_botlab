@@ -52,6 +52,9 @@ private:
     mbot_nav::FrontierExplorer frontier_explorer_;
     ObstacleDistanceGrid dist_grid_;
 
+    // Path
+    mbot_nav::msg::Pose2DArray path_;
+
     // TF support
     std::unique_ptr<tf2_ros::Buffer> tf_buffer_;
     std::shared_ptr<tf2_ros::TransformListener> tf_listener_;

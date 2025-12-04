@@ -75,7 +75,42 @@ void ExplorationNode::timerCallback()
             current_goal_.reset(); // set current_goal_ empty
         } else {
             // Still navigating to current goal - replan with current robot pose
-            planPath();
+            
+            if(!is_returning_)
+            {
+                geometry_msgs::msg::Point currGoal;
+                currGoal.x = current_goal_->x;
+                currGoal.y = current_goal_->y;
+                geometry_msgs::msg::Point currGoalGrid = frontier_explorer_.worldToGrid(currGoal, dist_grid_);
+
+                if(!frontier_explorer_.isFrontierCell(currGoalGrid.x, currGoalGrid.y, dist_grid_))
+                {
+                    current_goal_.reset();
+                }
+                else
+                {
+                    for(auto& pose : path_.poses)
+                    {
+                        geometry_msgs::msg::Point currPose;
+                        currPose.x = pose.x;
+                        currPose.y = pose.y;
+                        geometry_msgs::msg::Point currPoseGrid = frontier_explorer_.worldToGrid(currPose, dist_grid_);
+                
+                        int occ = dist_grid_.getOccupancy(currPoseGrid.x, currPoseGrid.y);
+
+                        if(occ == -1 || occ > 50)
+                        {
+                            planPath();
+                            break;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                planPath();
+            }
+
             return;
         }
     }
@@ -119,6 +154,7 @@ void ExplorationNode::timerCallback()
 
     // Found a frontier - plan path to it
     current_goal_ = goal.value();
+    
     planPath();
 }
 
@@ -148,6 +184,9 @@ void ExplorationNode::planPath()
                     robot_pose.x, robot_pose.y, current_goal_->x, current_goal_->y);
         return;
     }
+
+    path.poses.erase(path.poses.begin());
+    path_ = path;
 
     publishWaypoints(path);
     publishPath(path);

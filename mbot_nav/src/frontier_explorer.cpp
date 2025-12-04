@@ -52,6 +52,7 @@ std::optional<geometry_msgs::msg::Pose2D> FrontierExplorer::selectGoal(
 
     auto clustered = clusterFrontiers(clearance_filtered, dist_grid);
 
+    
     INFO("%zu clusters!", clustered.size());
 
     // Pick the closest frontier cluster
@@ -150,6 +151,9 @@ std::vector<geometry_msgs::msg::Point> FrontierExplorer::clusterFrontiers(
         std::pair<int, int> p = *remaining.begin();
         INFO("Building Cluster");
         std::vector<geometry_msgs::msg::Point> cluster = findCluster(p, dist_grid, remaining);
+
+        if(cluster.size() > 6)
+
         clusters.push_back(cluster);
         INFO("Cluster Built");
         INFO("Remaining: %zu", remaining.size());

@@ -29,14 +29,20 @@ public:
         const ObstacleDistanceGrid &dist_grid);
 
     // Minimum distance (meters) to consider a frontier
-    double min_frontier_distance = 0.01;
+    double min_frontier_distance = 0.1;
 
     // Clearance (meters) required around goal positions from obstacles
-    double goal_clearance = 0.01;
+    double goal_clearance = 0.05;
 
     // Distance (meters) for clustering nearby frontiers
     double frontier_cluster_distance = 0.15;
     // double frontier_cluster_distance = 0.001;
+
+    bool isFrontierCell(int x, int y, const ObstacleDistanceGrid &dist_grid);
+
+    geometry_msgs::msg::Point worldToGrid(geometry_msgs::msg::Point pt,
+    const ObstacleDistanceGrid &dist_grid);
+
 
 private:
     // Detects frontier cells and returns their world coordinates
@@ -49,14 +55,9 @@ private:
     const std::vector<geometry_msgs::msg::Point> &frontiers,
     const ObstacleDistanceGrid &dist_grid);
 
-    bool isFrontierCell(int x, int y, const ObstacleDistanceGrid &dist_grid);
-
     geometry_msgs::msg::Point gridToWorld(
         int x, int y,
         const ObstacleDistanceGrid &dist_grid);
-
-    geometry_msgs::msg::Point worldToGrid(geometry_msgs::msg::Point pt,
-    const ObstacleDistanceGrid &dist_grid);
 
     std::vector<geometry_msgs::msg::Point> findCluster(std::pair<int, int> p, const ObstacleDistanceGrid grid, 
         std::unordered_set<std::pair<int, int>, PairHash> &remaining);

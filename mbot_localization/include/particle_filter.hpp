@@ -33,7 +33,7 @@ class ParticleFilter
 {
 public:
     // Configuration constants
-    static constexpr int NUM_PARTICLES = 1000;
+    static constexpr int NUM_PARTICLES = 1500;
     
     ParticleFilter();
 
