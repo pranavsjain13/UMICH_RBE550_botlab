@@ -117,7 +117,7 @@ void ObstacleDistanceGrid::computeDistances()
         // Build unary cost: 0 at obstacles, INF elsewhere
         for (int x = 0; x < W; ++x) {
             const int idx = y * W + x;
-            const bool is_obstacle = (occupancy_[idx] >= 50);
+            bool is_obstacle = (occupancy_[idx] >= 50 || occupancy_[idx] == -1);
             f_row[x] = is_obstacle ? 0.0f : INF;
         }
 
