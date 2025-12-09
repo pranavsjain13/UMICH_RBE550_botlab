@@ -7,6 +7,9 @@
 #include <cmath>
 #include <iostream>
 
+#include <chrono>
+#include "rclcpp/rclcpp.hpp"
+
 using namespace mbot_localization;
 
 // Constructor
@@ -36,6 +39,7 @@ geometry_msgs::msg::Pose ParticleFilter::update(const nav_msgs::msg::Odometry&  
                                                 const sensor_msgs::msg::LaserScan& scan,
                                                 const ObstacleDistanceGrid&        dist_grid)
 {
+    auto start = std::chrono::steady_clock::now();
     // TODO #1: Implement processOdometry - check action_model.cpp
     // IMPLEMENTED
     bool moved = action_model_.processOdometry(odom);
@@ -47,6 +51,10 @@ geometry_msgs::msg::Pose ParticleFilter::update(const nav_msgs::msg::Odometry&  
     nav2_msgs::msg::ParticleCloud prior = moved ? propagate(resampled_particles) : resampled_particles;
     particle_cloud_ = weightParticles(prior, scan, dist_grid);
     pose_estimate_ = computeBestEstimate(particle_cloud_);
+
+    auto end = std::chrono::steady_clock::now();
+    std::chrono::duration<double> elapsed = end - start;
+    RCLCPP_INFO(rclcpp::get_logger("ParticleFilter"), "Particle filter update took %f seconds.", elapsed.count());
 
     return pose_estimate_;
 }
